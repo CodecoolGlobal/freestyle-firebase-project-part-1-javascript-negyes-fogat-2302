@@ -9,10 +9,7 @@
     "coverUrl": "/covers/halallabirintus.jpg"
   },
   "player": {
-    "startSkill": 10,
-    "startStamina": 20,
-    "startLuck": 9,
-    "startGold": 10,
+    "startingStats": { "skill": 10, "stamina": 20, "luck": 9, "gold": 10 },
     "startInventoryItemIds": ["sword", "leather-armour"]
   },
   "settings": {
@@ -36,22 +33,22 @@
           "id": "search-ruins",
           "text": "Átkutatod a romokat",
           "nextSectionId": "raven-shrine",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         },
         {
           "id": "unlock-gate",
           "text": "A rozsdás kulccsal kinyitod a kaput",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": ["rusty-key"] },
-          "effects": { "removeItemIds": ["rusty-key"] }
+          "requirements": [{ "type": "hasItem", "itemId": "rusty-key" }],
+          "effects": [{ "type": "removeItem", "itemId": "rusty-key" }]
         },
         {
           "id": "force-gate",
           "text": "Megpróbálod feltörni",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": { "stamina": -3 }
+          "requirements": [],
+          "effects": [{ "type": "stat", "stat": "stamina", "value": -3 }]
         }
       ]
     },
@@ -69,8 +66,8 @@
           "id": "return-gate",
           "text": "Visszatérsz a kapuhoz",
           "nextSectionId": "gate",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -88,22 +85,22 @@
           "id": "wolf-door",
           "text": "Belépsz a karmolt ajtón",
           "nextSectionId": "wolf-den",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         },
         {
           "id": "mosaic-door",
           "text": "Megvizsgálod a mozaikot",
           "nextSectionId": "mosaic",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         },
         {
           "id": "stairs",
           "text": "Lemész a lépcsőn",
           "nextSectionId": "crypt",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -132,15 +129,15 @@
           "id": "take-rope",
           "text": "Elteszed a kötelet",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": { "addItemIds": ["silk-rope"] }
+          "requirements": [],
+          "effects": [{ "type": "addItem", "itemId": "silk-rope" }]
         },
         {
           "id": "drink-potion",
           "text": "Megiszod a gyógyitalt",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": { "stamina": 5, "removeItemIds": [] }
+          "requirements": [],
+          "effects": [{ "type": "stat", "stat": "stamina", "value": 5 }]
         }
       ]
     },
@@ -158,8 +155,8 @@
           "id": "return-hall",
           "text": "Vissza a csarnokba",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -188,15 +185,15 @@
           "id": "solve-tomb",
           "text": "Megoldod a sírkő rejtvényét",
           "nextSectionId": "tomb-riddle",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         },
         {
           "id": "return-hall",
           "text": "Visszatérsz a csarnokba",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -214,8 +211,8 @@
           "id": "return-crypt",
           "text": "Vissza a kriptába",
           "nextSectionId": "crypt",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -233,22 +230,22 @@
           "id": "use-moonstone",
           "text": "Beilleszted a Holdkövet",
           "nextSectionId": "bridge",
-          "requirements": { "itemIds": ["moonstone"] },
-          "effects": {}
+          "requirements": [{ "type": "hasItem", "itemId": "moonstone" }],
+          "effects": []
         },
         {
           "id": "swim",
           "text": "Megpróbálsz átúszni",
           "nextSectionId": "eel-lake",
-          "requirements": { "itemIds": [] },
-          "effects": { "stamina": -2 }
+          "requirements": [],
+          "effects": [{ "type": "stat", "stat": "stamina", "value": -2 }]
         },
         {
           "id": "return-crypt",
           "text": "Visszamész a kriptába",
           "nextSectionId": "crypt",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -277,15 +274,15 @@
           "id": "unlock-well",
           "text": "Kinyitod a lakatot",
           "nextSectionId": "bridge",
-          "requirements": { "itemIds": ["silver-key"] },
-          "effects": { "stamina": 2 }
+          "requirements": [{ "type": "hasItem", "itemId": "silver-key" }],
+          "effects": [{ "type": "stat", "stat": "stamina", "value": 2 }]
         },
         {
           "id": "return-hall",
           "text": "Visszamész a csarnokba",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },
@@ -303,22 +300,22 @@
           "id": "use-rope",
           "text": "Kötéllel biztosítod magad és átkelsz",
           "nextSectionId": "guardian",
-          "requirements": { "itemIds": ["silk-rope"] },
-          "effects": {}
+          "requirements": [{ "type": "hasItem", "itemId": "silk-rope" }],
+          "effects": []
         },
         {
           "id": "run",
           "text": "Vakmerően átfutsz",
           "nextSectionId": "guardian",
-          "requirements": { "itemIds": [] },
-          "effects": { "stamina": -4 }
+          "requirements": [],
+          "effects": [{ "type": "stat", "stat": "stamina", "value": -4 }]
         },
         {
           "id": "return-hall",
           "text": "Visszafordulsz a csarnokba",
           "nextSectionId": "hall",
-          "requirements": { "itemIds": [] },
-          "effects": {}
+          "requirements": [],
+          "effects": []
         }
       ]
     },

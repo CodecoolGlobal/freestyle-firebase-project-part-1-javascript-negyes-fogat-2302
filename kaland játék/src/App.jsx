@@ -9,7 +9,7 @@ const DATA_URL = MAIN_URL + "data.json";
 
 function App() {
   const [isInGame, setIsInGame] = useState(false);
-  const [gameState, setGameState] = useState({});
+  const [playerState, setPlayerState] = useState({});
   const [gameData, setGameData] = useState(null);
   const [loadingState, setLoadingState] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -46,8 +46,8 @@ function App() {
     <GameContext
       value={{
         gameData: gameData,
-        gameState: gameState,
-        setGameState: setGameState,
+        playerState: playerState,
+        setPlayerState: setPlayerState,
         setErrorMessage: setErrorMessage,
       }}
     >

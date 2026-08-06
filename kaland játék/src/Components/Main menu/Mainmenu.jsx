@@ -12,20 +12,17 @@ import {
 } from "firebase/database";
 
 function Mainmenu({ setIsInGame, MAIN_URL }) {
-  const { setGameState, gameData, setErrorMessage } = useContext(GameContext);
+  const { setPlayerState, gameData, setErrorMessage } = useContext(GameContext);
   const SAVE_URL = MAIN_URL + "saves.json";
   function startNewGame() {
     if (gameData) {
       console.log(gameData);
       const startingState = {
-        skill: gameData.player.startSkill,
-        stamina: gameData.player.startStamina,
-        luck: gameData.player.startLuck,
-        gold: gameData.player.startGold,
+        stats: gameData.player.startingStats,
         inventory: [...gameData.player.startInventoryItemIds],
         currentLocation: gameData.book.startSectionId,
       };
-      setGameState(startingState);
+      setPlayerState(startingState);
       setIsInGame(true);
       console.log(startingState);
     }
@@ -42,7 +39,7 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
       const saveData = Object.values(saves).find(
         (save) => save.playerId === "test",
       ).saveData;
-      setGameState(saveData);
+      setPlayerState(saveData);
       setIsInGame(true);
     } catch (error) {
       setErrorMessage(error.message);

@@ -16,7 +16,6 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
   const SAVE_URL = MAIN_URL + "saves.json";
   function startNewGame() {
     if (gameData) {
-      console.log(gameData);
       const startingState = {
         stats: gameData.player.startingStats,
         inventory: [...gameData.player.startInventoryItemIds],
@@ -24,7 +23,6 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
       };
       setPlayerState(startingState);
       setIsInGame(true);
-      console.log(startingState);
     }
   }
 

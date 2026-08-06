@@ -1,24 +1,25 @@
 function checkSingleRequirement(requirement, playerState) {
   switch (requirement.type) {
     case "stat":
+      const playerValue = playerState.stats[requirement.stat];
       switch (requirement.operator) {
         case ">":
-          return player.stats[requirement.stat] > requirement.value;
+          return playerValue > requirement.value;
         case ">=":
-          return player.stats[requirement.stat] >= requirement.value;
+          return playerValue >= requirement.value;
         case "<":
-          return player.stats[requirement.stat] < requirement.value;
+          return playerValue < requirement.value;
         case "<=":
-          return player.stats[requirement.stat] <= requirement.value;
+          return playerValue <= requirement.value;
         case "==":
-          return player.stats[requirement.stat] == requirement.value;
+          return playerValue == requirement.value;
         case "!=":
-          return player.stats[requirement.stat] != requirement.value;
+          return playerValue != requirement.value;
         default:
           return false;
       }
     case "hasItem":
-      return player.inventory.includes(requirement.itemId);
+      return playerState.inventory.includes(requirement.itemId);
     default:
       return false;
   }

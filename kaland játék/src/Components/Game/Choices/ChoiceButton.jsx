@@ -6,12 +6,19 @@ import applyChoiceEffects from "../../../utils/applyChoiceEffects";
 function ChoiceButton({ choice }) {
   const { setPlayerState, playerState } = useContext(GameContext);
 
-  function handleClick(choice) {
+  const requirementsMet =
+    !choice.requirements || checkRequirements(choice.requirements, playerState);
+
+  function handleClick() {
     setPlayerState((prev) => {
-      return {
-        ...applyChoiceEffects(playerState, choice.effects),
-        currentLocation: choice.nextSectionId,
-      };
+      if (choice.effects) {
+        return {
+          ...applyChoiceEffects(prev, choice.effects),
+          currentLocation: choice.nextSectionId,
+        };
+      } else {
+        return { ...prev, currentLocation: choice.nextSectionId };
+      }
     });
   }
   return (
@@ -20,3 +27,5 @@ function ChoiceButton({ choice }) {
     </button>
   );
 }
+
+export default ChoiceButton;

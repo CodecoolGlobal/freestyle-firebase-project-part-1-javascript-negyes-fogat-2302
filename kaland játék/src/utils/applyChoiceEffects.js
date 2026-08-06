@@ -1,5 +1,8 @@
 function applyChoiceEffects(player, effects) {
-  const newState = { ...player };
+  const newState = {
+    stats: { ...player.stats },
+    inventory: [...player.inventory],
+  };
   effects.forEach((effect) => {
     switch (effect.type) {
       case "addItem":
@@ -7,7 +10,7 @@ function applyChoiceEffects(player, effects) {
         break;
       case "removeItem":
         newState.inventory = newState.inventory.filter(
-          (item) => item !== itemId,
+          (item) => item !== effect.itemId,
         );
         break;
       case "stat":

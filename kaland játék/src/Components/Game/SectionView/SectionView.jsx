@@ -1,4 +1,4 @@
-import ChoiceList from "./ChoiceList";
+import ChoiceList from "../Choices/ChoiceList";
 
 function SectionView({ section }) {
   return (

@@ -28,6 +28,8 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
 
       inventory: [...gameData.player.startInventoryItemIds],
 
+      completedPuzzleIds: [],
+
       currentLocation: gameData.book.startSectionId,
     };
 
@@ -57,7 +59,11 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
         throw new Error("Nem található mentés ehhez a játékoshoz.");
       }
 
-      setPlayerState(matchingSave.saveData);
+      setPlayerState({
+        ...matchingSave.saveData,
+
+        completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
+      });
 
       setIsInGame(true);
     } catch (error) {

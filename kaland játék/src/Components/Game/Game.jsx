@@ -7,6 +7,7 @@ import "./Game.css";
 
 function Game() {
   const { gameData, playerState } = useContext(GameContext);
+  console.log(playerState);
 
   if (!gameData || !playerState.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
@@ -20,9 +21,14 @@ function Game() {
     return <p>Nem található ilyen helyszín: {playerState.currentLocation}</p>;
   }
 
-  const currentPuzzle = currentSection.puzzleId
-    ? gameData.puzzles.find((puzzle) => puzzle.id === currentSection.puzzleId)
-    : null;
+  const puzzleWasCompleted =
+    currentSection.puzzleId &&
+    playerState.completedPuzzleIds?.includes(currentSection.puzzleId);
+
+  const currentPuzzle =
+    currentSection.puzzleId && !puzzleWasCompleted
+      ? gameData.puzzles.find((puzzle) => puzzle.id === currentSection.puzzleId)
+      : null;
 
   return (
     <main className="game">
@@ -30,6 +36,10 @@ function Game() {
 
       <div className="game-content">
         <SectionView section={currentSection} showChoices={!currentPuzzle} />
+
+        {puzzleWasCompleted && (
+          <p className="completed-message">Ezt a rejtvényt már megfejtetted.</p>
+        )}
 
         {currentPuzzle && <Puzzle puzzle={currentPuzzle} />}
       </div>

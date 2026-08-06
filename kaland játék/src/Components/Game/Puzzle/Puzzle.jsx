@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { GameContext } from "../../Context/GameContext";
-import applyDataEffects from "../../../utils/applyDataEffects";
+import applyChoiceEffects from "../../../utils/applyChoiceEffects";
 import "./Puzzle.css";
 
 function Puzzle({ puzzle }) {
@@ -21,27 +21,52 @@ function Puzzle({ puzzle }) {
       return;
     }
 
-    const normalizedAnswer = normalizeAnswer(answer);
+    const normalizedPlayerAnswer = normalizeAnswer(answer);
 
-    const isCorrect = puzzle.acceptedAnswers.some(
-      (acceptedAnswer) => normalizeAnswer(acceptedAnswer) === normalizedAnswer,
+    const acceptedAnswers = puzzle.acceptedAnswers ?? [];
+
+    const isCorrect = acceptedAnswers.some(
+      (acceptedAnswer) =>
+        normalizeAnswer(acceptedAnswer) === normalizedPlayerAnswer,
     );
 
     if (isCorrect) {
-      setPlayerState((previousState) =>
-        applyDataEffects(previousState, puzzle.success.effects),
-      );
+      setPlayerState((previousState) => {
+        const updatedState = {
+          ...previousState,
+          ...applyChoiceEffects(previousState, puzzle.success?.effects),
+        };
 
-      setResultMessage(puzzle.success.message);
+        const completedPuzzleIds = updatedState.completedPuzzleIds ?? [];
+
+        const puzzleAlreadyCompleted = completedPuzzleIds.includes(puzzle.id);
+
+        return {
+          ...updatedState,
+
+          completedPuzzleIds: puzzleAlreadyCompleted
+            ? completedPuzzleIds
+            : [...completedPuzzleIds, puzzle.id],
+        };
+      });
+
+      setResultMessage(puzzle.success?.message ?? "Helyes válasz!");
+
       setIsSolved(true);
-    } else {
-      setPlayerState((previousState) =>
-        applyDataEffects(previousState, puzzle.failure.effects),
-      );
 
-      setResultMessage(puzzle.failure.message);
-      setAnswer("");
+      return;
     }
+
+    setPlayerState((previousState) => {
+      return {
+        ...previousState,
+        ...applyChoiceEffects(previousState, puzzle.failure?.effects),
+      };
+    });
+
+    setResultMessage(puzzle.failure?.message ?? "Helytelen válasz.");
+
+    setAnswer("");
   }
 
   function handleContinue() {
@@ -49,7 +74,7 @@ function Puzzle({ puzzle }) {
       ...previousState,
 
       currentLocation:
-        puzzle.success.nextSectionId ?? previousState.currentLocation,
+        puzzle.success?.nextSectionId ?? previousState.currentLocation,
     }));
   }
 
@@ -61,14 +86,15 @@ function Puzzle({ puzzle }) {
 
       {!isSolved && (
         <form className="puzzle-form" onSubmit={handleSubmit}>
-          <label htmlFor={`answer-${puzzle.id}`}>Válasz</label>
+          <label htmlFor={`puzzle-answer-${puzzle.id}`}>Válasz</label>
 
           <input
-            id={`answer-${puzzle.id}`}
+            id={`puzzle-answer-${puzzle.id}`}
             type="text"
             value={answer}
             onChange={(event) => setAnswer(event.target.value)}
             placeholder="Írd ide a válaszodat"
+            autoComplete="off"
           />
 
           <button type="submit">Válasz elküldése</button>

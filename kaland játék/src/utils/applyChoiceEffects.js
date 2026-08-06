@@ -14,7 +14,8 @@ function applyChoiceEffects(player, effects) {
         );
         break;
       case "stat":
-        newState.stats[effect.stat] += effect.value;
+        if (["gold", "stamina"].includes(effect.stat)) newState.stats[effect.stat] = Math.max(0, newState.stats[effect.stat] + effect.value);
+        else newState.stats[effect.stat] += effect.value;
         break;
     }
   });

@@ -4,7 +4,7 @@ import checkRequirements from "../../../utils/checkRequirements";
 import applyChoiceEffects from "../../../utils/applyChoiceEffects";
 
 function ChoiceButton({ choice }) {
-  const { setPlayerState, playerState } = useContext(GameContext);
+  const { playerState, setPlayerState } = useContext(GameContext);
 
   const requirementsMet =
     !choice.requirements || checkRequirements(choice.requirements, playerState);

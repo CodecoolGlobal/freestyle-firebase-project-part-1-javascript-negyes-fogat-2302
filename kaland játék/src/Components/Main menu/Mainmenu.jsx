@@ -11,7 +11,7 @@ import {
   get,
 } from "firebase/database";
 
-function Mainmenu({ setIsInGame, MAIN_URL }) {
+function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
   const { setPlayerState, gameData, setErrorMessage } = useContext(GameContext);
   const SAVE_URL = MAIN_URL + "saves.json";
   function startNewGame() {
@@ -44,10 +44,15 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
     }
   }
 
+  function enterEditor(){
+    setIsEditing(true);
+  }
+
   return (
     <>
       <Menubutton text={"New adventure"} onClick={startNewGame} />
       <Menubutton text={"Continue adventure"} onClick={continueGame} />
+      <Menubutton text={"Enter editor"} onClick={enterEditor} />
     </>
   );
 }

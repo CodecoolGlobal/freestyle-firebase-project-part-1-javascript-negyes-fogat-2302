@@ -4,7 +4,7 @@ import checkRequirements from "../../../utils/checkRequirements";
 import applyChoiceEffects from "../../../utils/applyChoiceEffects";
 
 function ChoiceButton({ choice }) {
-  const { setPlayerState, playerState } = useContext(GameContext);
+  const { playerState, setPlayerState } = useContext(GameContext);
 
   const requirementsMet =
     !choice.requirements || checkRequirements(choice.requirements, playerState);
@@ -21,9 +21,21 @@ function ChoiceButton({ choice }) {
       }
     });
   }
+
   return (
-    <button className="choice-button" onClick={handleClick}>
+    <button
+      type="button"
+      className="choice-button"
+      onClick={handleClick}
+      disabled={!requirementsMet}
+    >
       {choice.text}
+
+      {!requirementsMet && (
+        <span className="choice-requirement">
+          A követelmények nem teljesülnek.
+        </span>
+      )}
     </button>
   );
 }

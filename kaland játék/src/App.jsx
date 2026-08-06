@@ -25,8 +25,13 @@ function App() {
         if (!response.ok) {
           throw new Error("Failed to load game data.");
         }
-        const gameData = await response.json();
-        setGameData(Object.values(gameData)[0]);
+        const firebaseData = await response.json();
+
+        const loadedGameData = firebaseData.book
+          ? firebaseData
+          : Object.values(firebaseData)[0];
+
+        setGameData(loadedGameData);
       } catch (error) {
         setErrorMessage(error.message);
       } finally {

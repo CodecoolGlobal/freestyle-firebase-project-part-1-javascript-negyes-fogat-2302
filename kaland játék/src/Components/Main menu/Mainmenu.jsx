@@ -13,17 +13,26 @@ import {
 
 function Mainmenu({ setIsInGame, MAIN_URL }) {
   const { setPlayerState, gameData, setErrorMessage } = useContext(GameContext);
-  const SAVE_URL = MAIN_URL + "saves.json";
+
+  const SAVE_URL = `${MAIN_URL}saves.json`;
+
   function startNewGame() {
-    if (gameData) {
-      const startingState = {
-        stats: gameData.player.startingStats,
-        inventory: [...gameData.player.startInventoryItemIds],
-        currentLocation: gameData.book.startSectionId,
-      };
-      setPlayerState(startingState);
-      setIsInGame(true);
+    if (!gameData) {
+      return;
     }
+
+    const startingState = {
+      stats: {
+        ...gameData.player.startingStats,
+      },
+
+      inventory: [...gameData.player.startInventoryItemIds],
+
+      currentLocation: gameData.book.startSectionId,
+    };
+
+    setPlayerState(startingState);
+    setIsInGame(true);
   }
 
   async function continueGame() {
@@ -33,11 +42,23 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
       if (!response.ok) {
         throw new Error("Failed to load save data.");
       }
+
       const saves = await response.json();
-      const saveData = Object.values(saves).find(
+
+      if (!saves) {
+        throw new Error("Nincsen mentett játék.");
+      }
+
+      const matchingSave = Object.values(saves).find(
         (save) => save.playerId === "test",
-      ).saveData;
-      setPlayerState(saveData);
+      );
+
+      if (!matchingSave) {
+        throw new Error("Nem található mentés ehhez a játékoshoz.");
+      }
+
+      setPlayerState(matchingSave.saveData);
+
       setIsInGame(true);
     } catch (error) {
       setErrorMessage(error.message);
@@ -46,8 +67,9 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
 
   return (
     <>
-      <Menubutton text={"New adventure"} onClick={startNewGame} />
-      <Menubutton text={"Continue adventure"} onClick={continueGame} />
+      <Menubutton text="New adventure" onClick={startNewGame} />
+
+      <Menubutton text="Continue adventure" onClick={continueGame} />
     </>
   );
 }

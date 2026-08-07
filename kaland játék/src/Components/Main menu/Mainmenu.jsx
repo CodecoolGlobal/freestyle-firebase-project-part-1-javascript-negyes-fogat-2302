@@ -29,6 +29,7 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
       inventory: [...gameData.player.startInventoryItemIds],
 
       completedPuzzleIds: [],
+      defeatedEnemyIds: [],
 
       currentLocation: gameData.book.startSectionId,
     };

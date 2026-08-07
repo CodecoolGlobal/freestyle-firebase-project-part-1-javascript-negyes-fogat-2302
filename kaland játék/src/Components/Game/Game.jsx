@@ -3,6 +3,7 @@ import { GameContext } from "../Context/GameContext";
 import SectionView from "./SectionView/SectionView";
 import PlayerStats from "./PlayerStats/PlayerStats";
 import Puzzle from "./Puzzle/Puzzle";
+import Combat from "./Combat/Combat";
 import "./Game.css";
 
 function Game() {
@@ -30,21 +31,43 @@ function Game() {
       ? gameData.puzzles.find((puzzle) => puzzle.id === currentSection.puzzleId)
       : null;
 
+  const enemyWasDefeated =
+    currentSection.enemyId &&
+    playerState.defeatedEnemyIds?.includes(currentSection.enemyId);
+
+  const currentEnemy =
+    currentSection.enemyId && !enemyWasDefeated
+      ? gameData.enemies.find((enemy) => enemy.ide === currentSection.enemyId)
+      : null;
+
   return (
     <main className="game">
       <PlayerStats />
 
       <div className="game-content">
-        <SectionView section={currentSection} showChoices={!currentPuzzle} />
+        <SectionView
+          section={currentSection}
+          showChoices={!currentPuzzle && !currentEnemy}
+        />
 
         {puzzleWasCompleted && (
           <p className="completed-message">Ezt a rejtvényt már megfejtetted.</p>
         )}
 
         {currentPuzzle && <Puzzle puzzle={currentPuzzle} />}
+
+        {currentEnemy && (
+          <Combat
+            enemy={currentEnemy}
+            nextSectionId={currentSection.afterCombatSectionId}
+          />
+        )}
+
+        {enemyWasDefeated && (
+          <p className="completed-message">Ezt az ellenfelet már legyőzted.</p>
+        )}
       </div>
     </main>
   );
 }
-
 export default Game;

@@ -1,0 +1,58 @@
+import RequirementEditor from "./RequirementEditor";
+
+function RequirementList({ requirements, onChange }) {
+
+    function updateRequirement(index, value) {
+        const updated = [...requirements];
+        updated[index] = value;
+        onChange(updated);
+    }
+
+
+    function removeRequirement(index) {
+        onChange(
+            requirements.filter((_, i) => i !== index)
+        );
+    }
+
+
+    function addRequirement() {
+        onChange([
+            ...requirements,
+            {
+                type: "hasItem",
+                itemId: ""
+            }
+        ]);
+    }
+
+
+    return (
+        <div>
+
+            {requirements.map((req, index) =>
+                <div key={index}>
+                    <RequirementEditor
+                        requirement={req}
+                        onChange={(value) =>
+                            updateRequirement(index, value)
+                        }
+                    />
+
+                    <button
+                        onClick={() => removeRequirement(index)}
+                    >
+                        Remove
+                    </button>
+                </div>
+            )}
+
+            <button onClick={addRequirement}>
+                + Requirement
+            </button>
+
+        </div>
+    );
+}
+
+export default RequirementList;

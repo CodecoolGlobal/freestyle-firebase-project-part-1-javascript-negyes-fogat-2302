@@ -64,6 +64,10 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
         ...matchingSave.saveData,
 
         completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
+
+        defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
+
+        inventory: matchingSave.saveData.inventory ?? [],
       });
 
       setIsInGame(true);

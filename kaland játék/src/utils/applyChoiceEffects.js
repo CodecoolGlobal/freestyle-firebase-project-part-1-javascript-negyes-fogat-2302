@@ -1,28 +1,54 @@
-function applyChoiceEffects(player, effects) {
+function applyChoiceEffects(player, effects = []) {
   const newState = {
-    stats: { ...player.stats },
-    inventory: [...player.inventory],
+    ...player,
+
+    stats: {
+      ...player.stats,
+    },
+
+    inventory: [...(player.inventory ?? [])],
+
+    completedPuzzleIds: [...(player.completedPuzzleIds ?? [])],
+
+    defeatedEnemyIds: [...(player.defeatedEnemyIds ?? [])],
   };
+
   effects.forEach((effect) => {
     switch (effect.type) {
-      case "addItem":
-        newState.inventory.push(effect.itemId);
+      case "addItem": {
+        const alreadyHasItem = newState.inventory.includes(effect.itemId);
+
+        if (!alreadyHasItem) {
+          newState.inventory.push(effect.itemId);
+        }
+
         break;
+      }
+
       case "removeItem":
         newState.inventory = newState.inventory.filter(
-          (item) => item !== effect.itemId,
+          (itemId) => itemId !== effect.itemId,
         );
+
         break;
+
       case "stat":
-        if (["gold", "stamina"].includes(effect.stat))
+        if (["gold", "stamina"].includes(effect.stat)) {
           newState.stats[effect.stat] = Math.max(
             0,
             newState.stats[effect.stat] + effect.value,
           );
-        else newState.stats[effect.stat] += effect.value;
+        } else {
+          newState.stats[effect.stat] += effect.value;
+        }
+
         break;
+
+      default:
+        console.warn(`Ismeretlen effect: ${effect.type}`);
     }
   });
+
   return newState;
 }
 

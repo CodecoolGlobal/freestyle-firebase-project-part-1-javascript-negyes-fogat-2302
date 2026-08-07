@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { GameContext } from "../../Context/GameContext";
-import applyChoiceEffects from "../../../utils/applyChoiceEffects";
+import applyDataEffects from "../../../utils/applyDataEffects";
 import "./Puzzle.css";
 
 function Puzzle({ puzzle }) {
@@ -30,25 +30,16 @@ function Puzzle({ puzzle }) {
         normalizeAnswer(acceptedAnswer) === normalizedPlayerAnswer,
     );
 
+    // -------------------------
+    // HELYES VÁLASZ
+    // -------------------------
+
     if (isCorrect) {
-      setPlayerState((previousState) => {
-        const updatedState = {
-          ...previousState,
-          ...applyChoiceEffects(previousState, puzzle.success?.effects),
-        };
-
-        const completedPuzzleIds = updatedState.completedPuzzleIds ?? [];
-
-        const puzzleAlreadyCompleted = completedPuzzleIds.includes(puzzle.id);
-
-        return {
-          ...updatedState,
-
-          completedPuzzleIds: puzzleAlreadyCompleted
-            ? completedPuzzleIds
-            : [...completedPuzzleIds, puzzle.id],
-        };
-      });
+      // A jutalmat MOST adjuk oda.
+      // Például: rusty-key, luck +1, gold +3 stb.
+      setPlayerState((previousState) =>
+        applyDataEffects(previousState, puzzle.success?.effects),
+      );
 
       setResultMessage(puzzle.success?.message ?? "Helyes válasz!");
 
@@ -57,25 +48,40 @@ function Puzzle({ puzzle }) {
       return;
     }
 
-    setPlayerState((previousState) => {
-      return {
-        ...previousState,
-        ...applyChoiceEffects(previousState, puzzle.failure?.effects),
-      };
-    });
+    // -------------------------
+    // HELYTELEN VÁLASZ
+    // -------------------------
+
+    setPlayerState((previousState) =>
+      applyDataEffects(previousState, puzzle.failure?.effects),
+    );
 
     setResultMessage(puzzle.failure?.message ?? "Helytelen válasz.");
 
     setAnswer("");
   }
 
-  function handleContinue() {
-    setPlayerState((previousState) => ({
-      ...previousState,
+  // -------------------------
+  // TOVÁBB HELYES VÁLASZ UTÁN
+  // -------------------------
 
-      currentLocation:
-        puzzle.success?.nextSectionId ?? previousState.currentLocation,
-    }));
+  function handleContinue() {
+    setPlayerState((previousState) => {
+      const completedPuzzleIds = previousState.completedPuzzleIds ?? [];
+
+      const puzzleAlreadyCompleted = completedPuzzleIds.includes(puzzle.id);
+
+      return {
+        ...previousState,
+
+        completedPuzzleIds: puzzleAlreadyCompleted
+          ? completedPuzzleIds
+          : [...completedPuzzleIds, puzzle.id],
+
+        currentLocation:
+          puzzle.success?.nextSectionId ?? previousState.currentLocation,
+      };
+    });
   }
 
   return (

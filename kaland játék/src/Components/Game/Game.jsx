@@ -9,7 +9,7 @@ import "./Game.css";
 function Game() {
   const { gameData, playerState, setPlayerState } = useContext(GameContext);
 
-  if (!gameData || !playerState.currentLocation) {
+  if (!gameData || !playerState?.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
   }
 
@@ -21,6 +21,10 @@ function Game() {
     return <p>Nem található ilyen helyszín: {playerState.currentLocation}</p>;
   }
 
+  // -------------------------
+  // PUZZLE LOGIC
+  // -------------------------
+
   const puzzleWasCompleted =
     currentSection.puzzleId &&
     playerState.completedPuzzleIds?.includes(currentSection.puzzleId);
@@ -30,14 +34,34 @@ function Game() {
       ? gameData.puzzles.find((puzzle) => puzzle.id === currentSection.puzzleId)
       : null;
 
-  const enemyWasDefeated =
-    currentSection.enemyId &&
-    playerState.defeatedEnemyIds?.includes(currentSection.enemyId);
+  // -------------------------
+  // ENEMY / COMBAT LOGIC
+  // -------------------------
 
-  const currentEnemy =
-    currentSection.enemyId && !enemyWasDefeated
-      ? gameData.enemies.find((enemy) => enemy.id === currentSection.enemyId)
-      : null;
+  const sectionEnemy = currentSection.enemyId
+    ? gameData.enemies.find((enemy) => enemy.id === currentSection.enemyId)
+    : null;
+
+  const enemyWasDefeated =
+    sectionEnemy && playerState.defeatedEnemyIds?.includes(sectionEnemy.id);
+
+  const currentEnemy = sectionEnemy && !enemyWasDefeated ? sectionEnemy : null;
+
+  // -------------------------
+  // CONTINUE AFTER DEFEATED ENEMY
+  // -------------------------
+
+  function handleContinueAfterDefeatedEnemy() {
+    if (!sectionEnemy?.onDefeatNextSectionId) {
+      return;
+    }
+
+    setPlayerState((previousState) => ({
+      ...previousState,
+
+      currentLocation: sectionEnemy.onDefeatNextSectionId,
+    }));
+  }
 
   return (
     <main className="game">
@@ -49,12 +73,15 @@ function Game() {
           showChoices={!currentPuzzle && !currentEnemy}
         />
 
+        {/* Puzzle was already completed */}
         {puzzleWasCompleted && (
           <p className="completed-message">Ezt a rejtvényt már megfejtetted.</p>
         )}
 
+        {/* Active puzzle */}
         {currentPuzzle && <Puzzle puzzle={currentPuzzle} />}
 
+        {/* Active combat */}
         {currentEnemy && (
           <Combat
             enemy={currentEnemy}
@@ -62,11 +89,23 @@ function Game() {
           />
         )}
 
+        {/* Enemy was already defeated */}
         {enemyWasDefeated && (
-          <p className="completed-message">Ezt az ellenfelet már legyőzted.</p>
+          <div className="defeated-enemy">
+            <p className="completed-message">
+              Ezt az ellenfelet már legyőzted.
+            </p>
+
+            {sectionEnemy?.onDefeatNextSectionId && (
+              <button type="button" onClick={handleContinueAfterDefeatedEnemy}>
+                Tovább
+              </button>
+            )}
+          </div>
         )}
       </div>
     </main>
   );
 }
+
 export default Game;

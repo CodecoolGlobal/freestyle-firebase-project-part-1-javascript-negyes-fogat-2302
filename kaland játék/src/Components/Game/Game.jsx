@@ -7,8 +7,7 @@ import Combat from "./Combat/Combat";
 import "./Game.css";
 
 function Game() {
-  const { gameData, playerState } = useContext(GameContext);
-  console.log(playerState);
+  const { gameData, playerState, setPlayerState } = useContext(GameContext);
 
   if (!gameData || !playerState.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
@@ -37,7 +36,7 @@ function Game() {
 
   const currentEnemy =
     currentSection.enemyId && !enemyWasDefeated
-      ? gameData.enemies.find((enemy) => enemy.ide === currentSection.enemyId)
+      ? gameData.enemies.find((enemy) => enemy.id === currentSection.enemyId)
       : null;
 
   return (
@@ -59,7 +58,7 @@ function Game() {
         {currentEnemy && (
           <Combat
             enemy={currentEnemy}
-            nextSectionId={currentSection.afterCombatSectionId}
+            nextSectionId={currentEnemy.onDefeatNextSectionId}
           />
         )}
 

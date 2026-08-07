@@ -1,9 +1,10 @@
 import { useContext, useState } from "react";
 import { GameContext } from "../../Context/GameContext";
+import applyEnemyRewards from "../../../utils/applyEnemyRewards";
 import "./Combat.css";
 
 function Combat({ enemy, nextSectionId }) {
-  const { playerState, setPlayerState } = useContext(GameContext);
+  const { gameData, playerState, setPlayerState } = useContext(GameContext);
 
   const [enemyHP, setEnemyHP] = useState(enemy.stamina ?? enemy.hp ?? 10);
 
@@ -38,21 +39,28 @@ function Combat({ enemy, nextSectionId }) {
     setEnemyHP(newEnemyHP);
 
     if (newEnemyHP === 0) {
-      setMessage(`Legyőzted: ${enemy.name}!`);
-
       setCombatEnded(true);
 
-      setPlayerState((previousState) => {
-        const defeatedEnemyIds = previousState.defeatedEnemyIds ?? [];
+      const goldReward = enemy.goldReward ?? 0;
+      const droppedItems = enemy.dropItemIds ?? [];
 
-        return {
-          ...previousState,
+      const droppedItemNames = droppedItems.map((itemId) => {
+        const item = gameData.items.find((item) => item.id === itemId);
 
-          defeatedEnemyIds: defeatedEnemyIds.includes(enemy.id)
-            ? defeatedEnemyIds
-            : [...defeatedEnemyIds, enemy.id],
-        };
+        return item?.name ?? itemId;
       });
+
+      let rewardMessage = `Legyőzted: ${enemy.name}!`;
+
+      if (goldReward > 0) {
+        rewardMessage += ` +${goldReward} arany.`;
+      }
+
+      if (droppedItemNames.length > 0) {
+        rewardMessage += ` Tárgyat találtál: ${droppedItemNames.join(", ")}.`;
+      }
+
+      setMessage(rewardMessage);
 
       return;
     }
@@ -88,11 +96,15 @@ function Combat({ enemy, nextSectionId }) {
   }
 
   function handleContinue() {
-    setPlayerState((previousState) => ({
-      ...previousState,
+    setPlayerState((previousState) => {
+      const stateWithRewards = applyEnemyRewards(previousState, enemy);
 
-      currentLocation: nextSectionId ?? previousState.currentLocation,
-    }));
+      return {
+        ...stateWithRewards,
+
+        currentLocation: nextSectionId ?? stateWithRewards.currentLocation,
+      };
+    });
   }
 
   function handleRestart() {

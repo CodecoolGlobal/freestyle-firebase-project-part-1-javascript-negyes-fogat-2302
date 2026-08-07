@@ -1,31 +1,57 @@
-function applyChoiceEffects(playerState, effects = {}) {
+function convertToArray(value) {
+  if (Array.isArray(value)) {
+    return value;
+  }
+
+  if (value && typeof value === "object") {
+    return Object.values(value);
+  }
+
+  return [];
+}
+
+function applyDataEffects(playerState, effects = {}) {
   const newState = {
     ...playerState,
 
     stats: {
-      ...playerState.stats,
+      ...(playerState.stats ?? {}),
     },
 
-    inventory: [...playerState.inventory],
+    inventory: [...(playerState.inventory ?? [])],
+
+    completedPuzzleIds: [...(playerState.completedPuzzleIds ?? [])],
+
+    defeatedEnemyIds: [...(playerState.defeatedEnemyIds ?? [])],
   };
+
+  // -------------------------
+  // STATS
+  // -------------------------
 
   const statNames = ["skill", "stamina", "luck", "gold"];
 
   statNames.forEach((statName) => {
-    const change = effects[statName];
+    const change = effects?.[statName];
 
     if (typeof change === "number") {
       newState.stats[statName] = (newState.stats[statName] ?? 0) + change;
     }
   });
 
-  // Stamina and gold cannot go below zero
-  newState.stats.stamina = Math.max(0, newState.stats.stamina);
+  if (typeof newState.stats.stamina === "number") {
+    newState.stats.stamina = Math.max(0, newState.stats.stamina);
+  }
 
-  newState.stats.gold = Math.max(0, newState.stats.gold);
+  if (typeof newState.stats.gold === "number") {
+    newState.stats.gold = Math.max(0, newState.stats.gold);
+  }
 
-  // Correct property name: addItemIds
-  const itemsToAdd = effects.addItemIds ?? [];
+  // -------------------------
+  // ADD ITEMS
+  // -------------------------
+
+  const itemsToAdd = convertToArray(effects?.addItemIds);
 
   itemsToAdd.forEach((itemId) => {
     if (!newState.inventory.includes(itemId)) {
@@ -33,7 +59,11 @@ function applyChoiceEffects(playerState, effects = {}) {
     }
   });
 
-  const itemsToRemove = effects.removeItemIds ?? [];
+  // -------------------------
+  // REMOVE ITEMS
+  // -------------------------
+
+  const itemsToRemove = convertToArray(effects?.removeItemIds);
 
   newState.inventory = newState.inventory.filter(
     (itemId) => !itemsToRemove.includes(itemId),
@@ -42,4 +72,4 @@ function applyChoiceEffects(playerState, effects = {}) {
   return newState;
 }
 
-export default applyChoiceEffects;
+export default applyDataEffects;

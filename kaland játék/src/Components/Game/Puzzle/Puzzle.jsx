@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { GameContext } from "../../Context/GameContext";
-import applyDataEffects from "../../../utils/applyDataEffects";
+import applyChoiceEffects from "../../../utils/applyChoiceEffects";
 import "./Puzzle.css";
 
 function Puzzle({ puzzle }) {
@@ -35,10 +35,8 @@ function Puzzle({ puzzle }) {
     // -------------------------
 
     if (isCorrect) {
-      // A jutalmat MOST adjuk oda.
-      // Például: rusty-key, luck +1, gold +3 stb.
       setPlayerState((previousState) =>
-        applyDataEffects(previousState, puzzle.success?.effects),
+        applyChoiceEffects(previousState, puzzle.success?.effects ?? []),
       );
 
       setResultMessage(puzzle.success?.message ?? "Helyes válasz!");
@@ -53,7 +51,7 @@ function Puzzle({ puzzle }) {
     // -------------------------
 
     setPlayerState((previousState) =>
-      applyDataEffects(previousState, puzzle.failure?.effects),
+      applyChoiceEffects(previousState, puzzle.failure?.effects ?? []),
     );
 
     setResultMessage(puzzle.failure?.message ?? "Helytelen válasz.");
@@ -62,7 +60,7 @@ function Puzzle({ puzzle }) {
   }
 
   // -------------------------
-  // TOVÁBB HELYES VÁLASZ UTÁN
+  // TOVÁBB
   // -------------------------
 
   function handleContinue() {

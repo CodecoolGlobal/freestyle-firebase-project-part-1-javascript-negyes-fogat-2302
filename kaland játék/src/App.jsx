@@ -12,6 +12,7 @@ function App() {
   const [isInGame, setIsInGame] = useState(false);
   const [playerState, setPlayerState] = useState({});
   const [gameData, setGameData] = useState(null);
+  const [gameDataKey, setGameDataKey] = useState(null);
   const [loadingState, setLoadingState] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isEditing, setIsEditing] = useState(false)
@@ -27,8 +28,9 @@ function App() {
         if (!response.ok) {
           throw new Error("Failed to load game data.");
         }
-        const gameData = await response.json();
-        setGameData(Object.values(gameData)[0]);
+        const gameData = Object.entries(await response.json());
+        setGameData(gameData[0][1]);
+        setGameDataKey(gameData[0][0]);
       } catch (error) {
         setErrorMessage(error.message);
       } finally {
@@ -44,7 +46,7 @@ function App() {
   }
 
   if (errorMessage) return <div className="error">{errorMessage}</div>;
-  if (isEditing) return  <GameContext value={{gameData:gameData}}><Editor/></GameContext>
+  if (isEditing) return  <GameContext value={{gameData:gameData, setGameData:setGameData, gameDataKey:gameDataKey, MAIN_URL:MAIN_URL}}><Editor/></GameContext>
   return (
     <GameContext
       value={{

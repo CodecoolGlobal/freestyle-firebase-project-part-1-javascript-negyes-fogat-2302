@@ -11,12 +11,17 @@ function StatRequirementEditor({ requirement, onChange }) {
                     })
                 }
             >
+                <option value="skill">
+                    Skill
+                </option>
                 <option value="stamina">
                     Stamina
                 </option>
-
-                <option value="strength">
-                    Strength
+                <option value="luck">
+                    Luck
+                </option>
+                <option value="gold">
+                    Gold
                 </option>
             </select>
 

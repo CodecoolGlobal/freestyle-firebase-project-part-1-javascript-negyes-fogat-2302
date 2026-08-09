@@ -6,7 +6,7 @@ import "./Game.css";
 
 function Game() {
   const { gameData, playerState } = useContext(GameContext);
-
+  console.log(playerState)
   if (!gameData || !playerState.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
   }

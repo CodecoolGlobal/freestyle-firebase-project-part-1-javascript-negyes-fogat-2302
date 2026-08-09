@@ -4,9 +4,9 @@ import HasItemRequirementEditor from "./HasItemRequirementEditor";
 
 function RequirementEditor({ requirement, onChange }) {
 
-    function changeType(e) {
+    function changeType(event) {
 
-        const type = e.target.value;
+        const type = event.target.value;
 
         if(type === "stat") {
             onChange({

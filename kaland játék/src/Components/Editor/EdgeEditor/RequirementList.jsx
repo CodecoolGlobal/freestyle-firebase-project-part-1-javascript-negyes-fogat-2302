@@ -11,7 +11,7 @@ function RequirementList({ requirements, onChange }) {
 
     function removeRequirement(index) {
         onChange(
-            requirements.filter((_, i) => i !== index)
+            requirements.filter((requirement, i) => i !== index)
         );
     }
 
@@ -30,10 +30,10 @@ function RequirementList({ requirements, onChange }) {
     return (
         <div>
 
-            {requirements.map((req, index) =>
+            {requirements.map((requirement, index) =>
                 <div key={index}>
                     <RequirementEditor
-                        requirement={req}
+                        requirement={requirement}
                         onChange={(value) =>
                             updateRequirement(index, value)
                         }

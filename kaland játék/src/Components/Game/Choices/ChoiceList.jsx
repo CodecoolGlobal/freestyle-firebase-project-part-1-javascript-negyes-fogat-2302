@@ -2,7 +2,7 @@ import ChoiceButton from "./ChoiceButton";
 
 function ChoiceList({ choices = [] }) {
   if (choices.length === 0) {
-    return <p>Nincsen választható lehetőség</p>;
+    return null;
   }
 
   return (

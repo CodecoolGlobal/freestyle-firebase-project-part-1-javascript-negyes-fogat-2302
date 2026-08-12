@@ -21,9 +21,21 @@ function ChoiceButton({ choice }) {
       }
     });
   }
+
   return (
-    <button className="choice-button" onClick={handleClick}>
+    <button
+      type="button"
+      className="choice-button"
+      onClick={handleClick}
+      disabled={!requirementsMet}
+    >
       {choice.text}
+
+      {!requirementsMet && (
+        <span className="choice-requirement">
+          A követelmények nem teljesülnek.
+        </span>
+      )}
     </button>
   );
 }

@@ -2,14 +2,17 @@ import { useContext } from "react";
 import { GameContext } from "../Context/GameContext";
 import SectionView from "./SectionView/SectionView";
 import PlayerStats from "./PlayerStats/PlayerStats";
+import Puzzle from "./Puzzle/Puzzle";
+import Combat from "./Combat/Combat";
 import "./Game.css";
 
 function Game() {
-  const { gameData, playerState } = useContext(GameContext);
-  console.log(playerState)
-  if (!gameData || !playerState.currentLocation) {
+  const { gameData, playerState, setPlayerState } = useContext(GameContext);
+
+  if (!gameData || !playerState?.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
   }
+
   const currentSection = gameData.sections.find(
     (section) => section.id === playerState.currentLocation,
   );
@@ -18,11 +21,89 @@ function Game() {
     return <p>Nem található ilyen helyszín: {playerState.currentLocation}</p>;
   }
 
+  // -------------------------
+  // PUZZLE LOGIC
+  // -------------------------
+
+  const puzzleWasCompleted =
+    currentSection.puzzleId &&
+    playerState.completedPuzzleIds?.includes(currentSection.puzzleId);
+
+  const currentPuzzle =
+    currentSection.puzzleId && !puzzleWasCompleted
+      ? gameData.puzzles.find((puzzle) => puzzle.id === currentSection.puzzleId)
+      : null;
+
+  // -------------------------
+  // ENEMY / COMBAT LOGIC
+  // -------------------------
+
+  const sectionEnemy = currentSection.enemyId
+    ? gameData.enemies.find((enemy) => enemy.id === currentSection.enemyId)
+    : null;
+
+  const enemyWasDefeated =
+    sectionEnemy && playerState.defeatedEnemyIds?.includes(sectionEnemy.id);
+
+  const currentEnemy = sectionEnemy && !enemyWasDefeated ? sectionEnemy : null;
+
+  // -------------------------
+  // CONTINUE AFTER DEFEATED ENEMY
+  // -------------------------
+
+  function handleContinueAfterDefeatedEnemy() {
+    if (!sectionEnemy?.onDefeatNextSectionId) {
+      return;
+    }
+
+    setPlayerState((previousState) => ({
+      ...previousState,
+
+      currentLocation: sectionEnemy.onDefeatNextSectionId,
+    }));
+  }
+
   return (
     <main className="game">
       <PlayerStats />
 
-      <SectionView section={currentSection} />
+      <div className="game-content">
+        <SectionView
+          section={currentSection}
+          showChoices={!currentPuzzle && !currentEnemy}
+        />
+
+        {/* Puzzle was already completed */}
+        {puzzleWasCompleted && (
+          <p className="completed-message">Ezt a rejtvényt már megfejtetted.</p>
+        )}
+
+        {/* Active puzzle */}
+        {currentPuzzle && <Puzzle puzzle={currentPuzzle} />}
+
+        {/* Active combat */}
+        {currentEnemy && (
+          <Combat
+            enemy={currentEnemy}
+            nextSectionId={currentEnemy.onDefeatNextSectionId}
+          />
+        )}
+
+        {/* Enemy was already defeated */}
+        {enemyWasDefeated && (
+          <div className="defeated-enemy">
+            <p className="completed-message">
+              Ezt az ellenfelet már legyőzted.
+            </p>
+
+            {sectionEnemy?.onDefeatNextSectionId && (
+              <button type="button" onClick={handleContinueAfterDefeatedEnemy}>
+                Tovább
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </main>
   );
 }

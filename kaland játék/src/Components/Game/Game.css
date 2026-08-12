@@ -1,0 +1,8 @@
+.completed-message {
+  padding: 12px 16px;
+  margin-top: 18px;
+  border: 1px solid #4f845a;
+  border-radius: 8px;
+  background-color: #203d27;
+  color: #c7f5cf;
+}

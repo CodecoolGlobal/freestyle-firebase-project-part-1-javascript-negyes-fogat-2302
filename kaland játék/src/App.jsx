@@ -6,11 +6,16 @@ import Editor from "./Components/Editor/Editor";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";
-const DATA_URL = MAIN_URL + "data.json";
+
+const GAME_ID = "-OzM91S97ekwjMqsBnv-";
+
+const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
   const [isInGame, setIsInGame] = useState(false);
+
   const [playerState, setPlayerState] = useState({});
+
   const [gameData, setGameData] = useState(null);
   const [gameDataKey, setGameDataKey] = useState(null);
   const [loadingState, setLoadingState] = useState(false);
@@ -32,6 +37,8 @@ function App() {
         setGameData(gameData[0][1]);
         setGameDataKey(gameData[0][0]);
       } catch (error) {
+        console.error(error);
+
         setErrorMessage(error.message);
       } finally {
         setLoadingState(false);
@@ -50,18 +57,18 @@ function App() {
   return (
     <GameContext
       value={{
-        gameData: gameData,
-        playerState: playerState,
-        setPlayerState: setPlayerState,
-        setErrorMessage: setErrorMessage,
+        gameData,
+        playerState,
+        setPlayerState,
+        setErrorMessage,
       }}
     >
       {
         isInGame ? (
-          <Game /> /*Game shit*/
+          <Game />
         ) : (
           <Mainmenu setIsInGame={setIsInGame} setIsEditing={setIsEditing} MAIN_URL={MAIN_URL} />
-        ) /*Main menu*/
+        )
       }
     </GameContext>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const InputForm = () => {
+const InputForm = ({ onSubmit }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -8,8 +8,18 @@ const InputForm = () => {
     setter(e.currentTarget.value);
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    onSubmit({
+      email,
+      password,
+    });
+  };
+
   return (
     <>
+      <form onSubmit={handleSubmit}></form>
       <div>
         <label>Email:</label>
         <input
@@ -32,7 +42,7 @@ const InputForm = () => {
           onChange={changeHandler(setPassword)}
         />
       </div>
-      <button>Submit</button>
+      <button type="submit">Submit</button>
     </>
   );
 };

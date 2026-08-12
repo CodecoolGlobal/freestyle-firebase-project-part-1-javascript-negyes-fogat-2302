@@ -11,9 +11,11 @@ import {
   get,
 } from "firebase/database";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../Context/AuthProvider";
 
 function Mainmenu() {
   const { setPlayerState, gameData, setErrorMessage, setLoadingState, MAIN_URL } = useContext(GameContext);
+  const { signOut } = useAuth()
   const navigate = useNavigate();
 
   const SAVE_URL = `${MAIN_URL}saves.json`;
@@ -87,7 +89,7 @@ function Mainmenu() {
       <Menubutton text={"New adventure"} onClick={startNewGame} />
       <Menubutton text={"Continue adventure"} onClick={continueGame} />
       <Menubutton text={"Enter editor"} onClick={enterEditor} />
-      <Menubutton text={"Log in"} onClick={() => navigate("/login")} />
+      <Menubutton text={"Log out"} onClick={signOut} />
     </>
   );
 }

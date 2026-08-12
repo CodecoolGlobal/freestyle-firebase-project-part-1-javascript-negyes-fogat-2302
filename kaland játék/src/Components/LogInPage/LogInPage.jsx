@@ -1,10 +1,12 @@
 import { useState } from "react";
 import SignUpForm from "./SignUpForm";
 import SignInForm from "./SignInForm";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../Context/AuthProvider";
 
 const LogInPage = () => {
   const [selectedForm, setSelectedForm] = useState(null);
-
+  const {user} = useAuth()
   return (
     <>
       <header className="welcomeHeader">

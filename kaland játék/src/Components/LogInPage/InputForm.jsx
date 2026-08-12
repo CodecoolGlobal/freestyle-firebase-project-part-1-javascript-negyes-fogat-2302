@@ -19,7 +19,7 @@ const InputForm = ({ onSubmit }) => {
 
   return (
     <>
-      <form onSubmit={handleSubmit}></form>
+      <form onSubmit={handleSubmit}>
       <div>
         <label>Email:</label>
         <input
@@ -43,6 +43,7 @@ const InputForm = ({ onSubmit }) => {
         />
       </div>
       <button type="submit">Submit</button>
+      </form>
     </>
   );
 };

@@ -5,10 +5,10 @@ import { GameContext } from "./Context/GameContext";
 import Editor from "./Components/Editor/Editor";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AdminOnly from "./Components/Navigation/AdminOnly";
-import Protected from "./Components/Navigation/PlayerOnly";
+import Protected from "./Components/Navigation/Protected";
 import GuestOnly from "./Components/Navigation/GuestOnly";
 import LogInPage from "./Components/LogInPage/LogInPage";
-import AuthProvider from "./Context/AuthProvider";
+import AuthProvider, { useAuth } from "./Context/AuthProvider";
 import HomePage from "./Components/HomePage/HomePage";
 
 export const MAIN_URL =
@@ -19,6 +19,7 @@ const ADMIN_UID = "Ou1UihDQVsgUXKldnsYJcF3tBbj2";
 const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
+  const user = useAuth()
   const [isInGame, setIsInGame] = useState(false);
 
   const [playerState, setPlayerState] = useState({});
@@ -52,6 +53,8 @@ function App() {
     fetchGameData();
   }, []);
 
+
+
   if (loadingState || !gameData) {
     return <div className="loading">Loading game...</div>;
   }
@@ -60,10 +63,10 @@ function App() {
     <GameContext value={{gameData, setGameData, GAME_ID,  MAIN_URL, setPlayerState, setErrorMessage, setLoadingState, playerState}}>
       <BrowserRouter>
         <Routes>
-          <Route path="/editor" element={<AdminOnly><Editor/></AdminOnly>}/>
-          <Route path="/game" element={<Protected><Game/></Protected>}/>
-          <Route path="login" element={<GuestOnly><LogInPage/></GuestOnly>}/>
-          <Route path="/" element={<Mainmenu/>}/>
+          <Route path="/editor" element={<Editor/>}/>
+          <Route path="/game" element={<Protected><Mainmenu/></Protected>}/>
+          <Route path="/" element={<Protected><HomePage/></Protected>}/>
+          <Route path="/login" element={<GuestOnly><LogInPage/></GuestOnly>}></Route>
         </Routes>
       </BrowserRouter>
     </GameContext>

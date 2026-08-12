@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import InputForm from "./InputForm";
 import { useAuth } from "../../Context/AuthProvider";
+import { useNavigate } from "react-router-dom";
 
 const SignInForm = () => {
   const { signInWithCreds, error, reset } = useAuth();
-
   useEffect(() => {
     reset();
   }, [reset]);

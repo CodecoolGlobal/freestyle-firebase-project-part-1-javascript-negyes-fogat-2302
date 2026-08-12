@@ -57,6 +57,7 @@ function App() {
         playerState,
         setPlayerState,
         setErrorMessage,
+        setLoadingState
       }}
     >
       {

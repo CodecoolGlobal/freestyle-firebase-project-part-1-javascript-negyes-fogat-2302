@@ -3,10 +3,10 @@ import '@xyflow/react/dist/style.css';
 import { useEffect, useState, useCallback, useContext } from 'react';
 import EditorPanel from './Shared/EditorPanel';
 import { GameContext } from '../Context/GameContext';
-import OffsetEdge from './OffsetEdge';
+import OffsetEdge from './Flow Components/OffsetEdge';
 
 function Editor() {
-  const { gameData, setGameData, gameDataKey, MAIN_URL } = useContext(GameContext);
+  const { gameData, setGameData, GAME_ID, MAIN_URL } = useContext(GameContext);
   const [nodes, setNodes] = useState([]);
   const [edges, setEdges] = useState([]);
   const [editTarget, setEditTarget] = useState(null);
@@ -285,7 +285,7 @@ function Editor() {
   };
 
   async function handleSaveClick() {
-    const response = await fetch(`${MAIN_URL}data/${gameDataKey}.json`, {
+    const response = await fetch(`${MAIN_URL}data/${GAME_ID}.json`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',

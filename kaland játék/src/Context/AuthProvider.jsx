@@ -3,7 +3,6 @@ import { useIdToken } from "react-firebase-hooks/auth";
 import auth from "../firebase/auth";
 import {
   signOut as fbSignOut,
-  GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,

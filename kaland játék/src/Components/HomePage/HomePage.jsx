@@ -1,5 +1,5 @@
-import "../HomePage.css";
-import bookCover from "../assets/halallabirintus.jpg";
+import "./HomePage.css";
+import bookCover from "../../assets/halallabirintus.jpg";
 
 function HomePage() {
   return (

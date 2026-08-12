@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { GameContext } from "../Context/GameContext";
+import { GameContext } from "../../Context/GameContext";
 import SectionView from "./SectionView/SectionView";
 import PlayerStats from "./PlayerStats/PlayerStats";
 import Puzzle from "./Puzzle/Puzzle";

@@ -1,5 +1,5 @@
 import Menubutton from "./Menubutton";
-import { GameContext } from "../Context/GameContext";
+import { GameContext } from "../../Context/GameContext";
 import { useContext, useEffect } from "react";
 import { MAIN_URL } from "../../App";
 import {
@@ -87,6 +87,7 @@ function Mainmenu() {
       <Menubutton text={"New adventure"} onClick={startNewGame} />
       <Menubutton text={"Continue adventure"} onClick={continueGame} />
       <Menubutton text={"Enter editor"} onClick={enterEditor} />
+      <Menubutton text={"Log in"} onClick={() => navigate("/login")} />
     </>
   );
 }

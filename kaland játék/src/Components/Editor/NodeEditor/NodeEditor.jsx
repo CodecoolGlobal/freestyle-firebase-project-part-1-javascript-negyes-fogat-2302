@@ -1,5 +1,5 @@
 import { useContext, useState, useEffect } from 'react';
-import { GameContext } from '../../Context/GameContext';
+import { GameContext } from '../../../Context/GameContext';
 import InputField from '../Shared/InputField';
 
 function NodeEditor({ data, onChange, onDelete }) {

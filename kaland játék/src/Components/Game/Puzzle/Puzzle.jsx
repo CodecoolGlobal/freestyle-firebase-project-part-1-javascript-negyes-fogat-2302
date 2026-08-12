@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { GameContext } from "../../Context/GameContext";
+import { GameContext } from "../../../Context/GameContext";
 import applyChoiceEffects from "../../../utils/applyChoiceEffects";
 import "./Puzzle.css";
 

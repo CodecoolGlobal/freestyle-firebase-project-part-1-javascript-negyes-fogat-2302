@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { GameContext } from "../../Context/GameContext";
+import { GameContext } from "../../../Context/GameContext";
 
 function PlayerStats() {
   const { gameData, playerState } = useContext(GameContext);

@@ -2,7 +2,7 @@ import { ReactFlow, applyNodeChanges, applyEdgeChanges, addEdge } from '@xyflow/
 import '@xyflow/react/dist/style.css';
 import { useEffect, useState, useCallback, useContext } from 'react';
 import EditorPanel from './Shared/EditorPanel';
-import { GameContext } from '../Context/GameContext';
+import { GameContext } from '../../Context/GameContext';
 import OffsetEdge from './Flow Components/OffsetEdge';
 
 function Editor() {

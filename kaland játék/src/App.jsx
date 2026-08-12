@@ -9,6 +9,7 @@ import Protected from "./Components/Navigation/PlayerOnly";
 import GuestOnly from "./Components/Navigation/GuestOnly";
 import LogInPage from "./Components/LogInPage/LogInPage";
 import AuthProvider from "./Context/AuthProvider";
+import HomePage from "./Components/HomePage/HomePage";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";
@@ -25,7 +26,7 @@ function App() {
   const [gameData, setGameData] = useState(null);
   const [loadingState, setLoadingState] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isEditing, setIsEditing] = useState(false)
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     async function fetchGameData() {
@@ -70,4 +71,3 @@ function App() {
 }
 
 export default App;
-

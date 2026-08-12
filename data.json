@@ -9,8 +9,16 @@
     "coverUrl": "/covers/halallabirintus.jpg"
   },
   "player": {
-    "startingStats": { "skill": 10, "stamina": 20, "luck": 9, "gold": 10 },
-    "startInventoryItemIds": ["sword", "leather-armour"]
+    "startingStats": {
+      "skill": 10,
+      "stamina": 20,
+      "luck": 9,
+      "gold": 10
+    },
+    "startInventoryItemIds": [
+      "sword",
+      "leather-armour"
+    ]
   },
   "settings": {
     "diceCount": 2,
@@ -40,17 +48,37 @@
           "id": "unlock-gate",
           "text": "A rozsdás kulccsal kinyitod a kaput",
           "nextSectionId": "hall",
-          "requirements": [{ "type": "hasItem", "itemId": "rusty-key" }],
-          "effects": [{ "type": "removeItem", "itemId": "rusty-key" }]
+          "requirements": [
+            {
+              "type": "hasItem",
+              "itemId": "rusty-key"
+            }
+          ],
+          "effects": [
+            {
+              "type": "removeItem",
+              "itemId": "rusty-key"
+            }
+          ]
         },
         {
           "id": "force-gate",
           "text": "Megpróbálod feltörni",
           "nextSectionId": "hall",
           "requirements": [],
-          "effects": [{ "type": "stat", "stat": "stamina", "value": -3 }]
+          "effects": [
+            {
+              "type": "stat",
+              "stat": "stamina",
+              "value": -3
+            }
+          ]
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 150,
+        "y": 300
+      }
     },
     {
       "id": "raven-shrine",
@@ -69,7 +97,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 450,
+        "y": 120
+      }
     },
     {
       "id": "hall",
@@ -102,7 +134,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 450,
+        "y": 300
+      }
     },
     {
       "id": "wolf-den",
@@ -113,7 +149,11 @@
       "enemyId": "bone-wolf",
       "eventId": null,
       "puzzleId": null,
-      "choices": []
+      "choices": [],
+      "editorPosition": {
+        "x": 750,
+        "y": 180
+      }
     },
     {
       "id": "armory",
@@ -130,16 +170,31 @@
           "text": "Elteszed a kötelet",
           "nextSectionId": "hall",
           "requirements": [],
-          "effects": [{ "type": "addItem", "itemId": "silk-rope" }]
+          "effects": [
+            {
+              "type": "addItem",
+              "itemId": "silk-rope"
+            }
+          ]
         },
         {
           "id": "drink-potion",
           "text": "Megiszod a gyógyitalt",
           "nextSectionId": "hall",
           "requirements": [],
-          "effects": [{ "type": "stat", "stat": "stamina", "value": 5 }]
+          "effects": [
+            {
+              "type": "stat",
+              "stat": "stamina",
+              "value": 5
+            }
+          ]
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 1050,
+        "y": 180
+      }
     },
     {
       "id": "mosaic",
@@ -158,7 +213,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 750,
+        "y": 420
+      }
     },
     {
       "id": "courtyard",
@@ -169,7 +228,11 @@
       "enemyId": "armoured-goblin",
       "eventId": null,
       "puzzleId": null,
-      "choices": []
+      "choices": [],
+      "editorPosition": {
+        "x": 1050,
+        "y": 420
+      }
     },
     {
       "id": "crypt",
@@ -195,7 +258,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 750,
+        "y": 620
+      }
     },
     {
       "id": "tomb-riddle",
@@ -214,7 +281,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 1050,
+        "y": 820
+      }
     },
     {
       "id": "underground-lake",
@@ -230,7 +301,12 @@
           "id": "use-moonstone",
           "text": "Beilleszted a Holdkövet",
           "nextSectionId": "bridge",
-          "requirements": [{ "type": "hasItem", "itemId": "moonstone" }],
+          "requirements": [
+            {
+              "type": "hasItem",
+              "itemId": "moonstone"
+            }
+          ],
           "effects": []
         },
         {
@@ -238,7 +314,13 @@
           "text": "Megpróbálsz átúszni",
           "nextSectionId": "eel-lake",
           "requirements": [],
-          "effects": [{ "type": "stat", "stat": "stamina", "value": -2 }]
+          "effects": [
+            {
+              "type": "stat",
+              "stat": "stamina",
+              "value": -2
+            }
+          ]
         },
         {
           "id": "return-crypt",
@@ -247,7 +329,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 1350,
+        "y": 760
+      }
     },
     {
       "id": "eel-lake",
@@ -258,7 +344,11 @@
       "enemyId": "deep-eel",
       "eventId": null,
       "puzzleId": null,
-      "choices": []
+      "choices": [],
+      "editorPosition": {
+        "x": 1650,
+        "y": 620
+      }
     },
     {
       "id": "well",
@@ -274,8 +364,19 @@
           "id": "unlock-well",
           "text": "Kinyitod a lakatot",
           "nextSectionId": "bridge",
-          "requirements": [{ "type": "hasItem", "itemId": "silver-key" }],
-          "effects": [{ "type": "stat", "stat": "stamina", "value": 2 }]
+          "requirements": [
+            {
+              "type": "hasItem",
+              "itemId": "silver-key"
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "stat": "stamina",
+              "value": 2
+            }
+          ]
         },
         {
           "id": "return-hall",
@@ -284,7 +385,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 1350,
+        "y": 300
+      }
     },
     {
       "id": "bridge",
@@ -300,7 +405,12 @@
           "id": "use-rope",
           "text": "Kötéllel biztosítod magad és átkelsz",
           "nextSectionId": "guardian",
-          "requirements": [{ "type": "hasItem", "itemId": "silk-rope" }],
+          "requirements": [
+            {
+              "type": "hasItem",
+              "itemId": "silk-rope"
+            }
+          ],
           "effects": []
         },
         {
@@ -308,7 +418,13 @@
           "text": "Vakmerően átfutsz",
           "nextSectionId": "guardian",
           "requirements": [],
-          "effects": [{ "type": "stat", "stat": "stamina", "value": -4 }]
+          "effects": [
+            {
+              "type": "stat",
+              "stat": "stamina",
+              "value": -4
+            }
+          ]
         },
         {
           "id": "return-hall",
@@ -317,7 +433,11 @@
           "requirements": [],
           "effects": []
         }
-      ]
+      ],
+      "editorPosition": {
+        "x": 1650,
+        "y": 420
+      }
     },
     {
       "id": "guardian",
@@ -328,7 +448,11 @@
       "enemyId": "abyss-guardian",
       "eventId": null,
       "puzzleId": null,
-      "choices": []
+      "choices": [],
+      "editorPosition": {
+        "x": 1950,
+        "y": 420
+      }
     },
     {
       "id": "treasure",
@@ -340,7 +464,11 @@
       "eventId": null,
       "puzzleId": null,
       "isEnding": true,
-      "choices": []
+      "choices": [],
+      "editorPosition": {
+        "x": 2250,
+        "y": 420
+      }
     }
   ],
   "enemies": [
@@ -353,9 +481,13 @@
       "stamina": 11,
       "armor": 0,
       "goldReward": 4,
-      "dropItemIds": ["wolf-fang"],
+      "dropItemIds": [
+        "wolf-fang"
+      ],
       "onDefeatNextSectionId": "armory",
-      "combat": { "canFlee": false }
+      "combat": {
+        "canFlee": false
+      }
     },
     {
       "id": "armoured-goblin",
@@ -366,9 +498,14 @@
       "stamina": 14,
       "armor": 1,
       "goldReward": 8,
-      "dropItemIds": ["silver-key"],
+      "dropItemIds": [
+        "silver-key"
+      ],
       "onDefeatNextSectionId": "well",
-      "combat": { "canFlee": true, "fleeToSectionId": "hall" }
+      "combat": {
+        "canFlee": true,
+        "fleeToSectionId": "hall"
+      }
     },
     {
       "id": "deep-eel",
@@ -379,9 +516,13 @@
       "stamina": 13,
       "armor": 0,
       "goldReward": 0,
-      "dropItemIds": ["water-amulet"],
+      "dropItemIds": [
+        "water-amulet"
+      ],
       "onDefeatNextSectionId": "bridge",
-      "combat": { "canFlee": false }
+      "combat": {
+        "canFlee": false
+      }
     },
     {
       "id": "abyss-guardian",
@@ -392,9 +533,13 @@
       "stamina": 18,
       "armor": 2,
       "goldReward": 15,
-      "dropItemIds": ["labyrinth-map"],
+      "dropItemIds": [
+        "labyrinth-map"
+      ],
       "onDefeatNextSectionId": "treasure",
-      "combat": { "canFlee": false }
+      "combat": {
+        "canFlee": false
+      }
     }
   ],
   "items": [
@@ -405,7 +550,9 @@
       "description": "Megbízható kezdőfegyver.",
       "stackable": false,
       "usable": false,
-      "effects": { "skill": 0 }
+      "effects": {
+        "skill": 0
+      }
     },
     {
       "id": "leather-armour",
@@ -414,7 +561,9 @@
       "description": "Könnyű, kopott páncél.",
       "stackable": false,
       "usable": false,
-      "effects": { "armor": 1 }
+      "effects": {
+        "armor": 1
+      }
     },
     {
       "id": "rusty-key",
@@ -455,7 +604,9 @@
       "description": "Visszaadja az életerőt.",
       "stackable": true,
       "usable": true,
-      "effects": { "stamina": 4 }
+      "effects": {
+        "stamina": 4
+      }
     },
     {
       "id": "wolf-fang",
@@ -488,64 +639,119 @@
       "type": "heal",
       "onceOnly": true,
       "message": "A kút ezüstös vize felfrissít.",
-      "effects": { "stamina": 2 }
+      "effects": {
+        "stamina": 2
+      }
     },
     {
       "id": "spike-trap",
       "type": "damage",
       "onceOnly": true,
       "message": "Csapdába léptél.",
-      "effects": { "stamina": -2 }
+      "effects": {
+        "stamina": -2
+      }
     },
     {
       "id": "luck-test",
       "type": "luck",
       "onceOnly": false,
       "message": "Próbára teszed a szerencséd.",
-      "effects": { "luck": -1 }
+      "effects": {
+        "luck": -1
+      }
     }
   ],
   "puzzles": [
     {
       "id": "raven-riddle",
       "question": "Minél többet veszel el belőlem, annál nagyobb leszek. Mi vagyok?",
-      "acceptedAnswers": ["gödör", "godor"],
+      "acceptedAnswers": [
+        "gödör",
+        "godor",
+        "lyuk"
+      ],
       "success": {
         "message": "A holló elrepül, a kulcs a tenyeredbe hull.",
         "nextSectionId": "gate",
-        "effects": { "addItemIds": ["rusty-key"], "luck": 1 }
+        "effects": [
+          {
+            "type": "addItem",
+            "itemId": "rusty-key"
+          },
+          {
+            "type": "stat",
+            "stat": "luck",
+            "value": 1
+          }
+        ]
       },
       "failure": {
         "message": "A holló megsebzi a kezed.",
-        "effects": { "stamina": -2 }
+        "effects": [
+          {
+            "type": "stat",
+            "stat": "stamina",
+            "value": -2
+          }
+        ]
       }
     },
     {
       "id": "fire-riddle",
       "question": "Nem élek, mégis növekszem; nincs tüdőm, mégis levegő kell nekem. Mi vagyok?",
-      "acceptedAnswers": ["tűz", "tuz"],
+      "acceptedAnswers": [
+        "tűz",
+        "tuz"
+      ],
       "success": {
         "message": "A mozaikajtó lassan feltárul.",
         "nextSectionId": "courtyard",
-        "effects": { "gold": 3 }
+        "effects": [
+          {
+            "type": "stat",
+            "stat": "gold",
+            "value": 3
+          }
+        ]
       },
       "failure": {
         "message": "A mozaikból láng csap fel.",
-        "effects": { "stamina": -3 }
+        "effects": [
+          {
+            "type": "stat",
+            "stat": "stamina",
+            "value": -3
+          }
+        ]
       }
     },
     {
       "id": "name-riddle",
       "question": "Mindenki hordoz engem, de senki sem láthatja a sajátját. Mi vagyok?",
-      "acceptedAnswers": ["név", "nev"],
+      "acceptedAnswers": [
+        "név",
+        "nev"
+      ],
       "success": {
         "message": "A néma lovag félreáll, és egy Holdkövet hagy maga után.",
         "nextSectionId": "underground-lake",
-        "effects": { "addItemIds": ["moonstone"] }
+        "effects": [
+          {
+            "type": "addItem",
+            "itemId": "moonstone"
+          }
+        ]
       },
       "failure": {
         "message": "A lovag kardja végigsúrolja a vállad.",
-        "effects": { "stamina": -2 }
+        "effects": [
+          {
+            "type": "stat",
+            "stat": "stamina",
+            "value": -2
+          }
+        ]
       }
     }
   ]

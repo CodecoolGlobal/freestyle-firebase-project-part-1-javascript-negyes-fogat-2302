@@ -10,9 +10,11 @@ import {
   equalTo,
   get,
 } from "firebase/database";
+import { useNavigate } from "react-router-dom";
 
-function Mainmenu({ setIsInGame, MAIN_URL }) {
-  const { setPlayerState, gameData, setErrorMessage } = useContext(GameContext);
+function Mainmenu() {
+  const { setPlayerState, gameData, setErrorMessage, setLoadingState, MAIN_URL } = useContext(GameContext);
+  const navigate = useNavigate();
 
   const SAVE_URL = `${MAIN_URL}saves.json`;
 
@@ -35,7 +37,7 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
     };
 
     setPlayerState(startingState);
-    setIsInGame(true);
+    navigate("/game")
   }
 
   async function continueGame() {
@@ -59,7 +61,7 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
       if (!matchingSave) {
         throw new Error("Nem található mentés ehhez a játékoshoz.");
       }
-
+      setLoadingState(true)
       setPlayerState({
         ...matchingSave.saveData,
 
@@ -68,19 +70,23 @@ function Mainmenu({ setIsInGame, MAIN_URL }) {
         defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
 
         inventory: matchingSave.saveData.inventory ?? [],
-      });
+      }, setLoadingState(false));
 
-      setIsInGame(true);
+      navigate("/game")
     } catch (error) {
       setErrorMessage(error.message);
     }
   }
 
+  function enterEditor(){
+      navigate("/editor")
+  }
+
   return (
     <>
-      <Menubutton text="New adventure" onClick={startNewGame} />
-
-      <Menubutton text="Continue adventure" onClick={continueGame} />
+      <Menubutton text={"New adventure"} onClick={startNewGame} />
+      <Menubutton text={"Continue adventure"} onClick={continueGame} />
+      <Menubutton text={"Enter editor"} onClick={enterEditor} />
     </>
   );
 }

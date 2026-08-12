@@ -2,13 +2,18 @@ import { useState, useEffect } from "react";
 import Mainmenu from "./Components/Main menu/Mainmenu";
 import Game from "./Components/Game/Game";
 import { GameContext } from "./Components/Context/GameContext";
+import Editor from "./Components/Editor/Editor";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AdminOnly from "./Components/Navigation/AdminOnly";
+import Protected from "./Components/Navigation/PlayerOnly";
+import GuestOnly from "./Components/Navigation/GuestOnly";
 import HomePage from "./Components/HomePage/HomePage";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";
 
 const GAME_ID = "-OzM91S97ekwjMqsBnv-";
-
+const ADMIN_UID = "Ou1UihDQVsgUXKldnsYJcF3tBbj2";
 const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
@@ -17,10 +22,9 @@ function App() {
   const [playerState, setPlayerState] = useState({});
 
   const [gameData, setGameData] = useState(null);
-
-  const [loadingState, setLoadingState] = useState(true);
-
+  const [loadingState, setLoadingState] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     async function fetchGameData() {
@@ -33,18 +37,7 @@ function App() {
         if (!response.ok) {
           throw new Error("Failed to load game data.");
         }
-
-        const firebaseData = await response.json();
-
-        if (!firebaseData) {
-          throw new Error("A Firebase nem adott vissza játékadatot.");
-        }
-
-        console.log("Firebase game data:", firebaseData);
-
-        console.log("Firebase puzzles:", firebaseData.puzzles);
-
-        setGameData(firebaseData);
+        setGameData(await response.json());
       } catch (error) {
         console.error(error);
 
@@ -57,27 +50,31 @@ function App() {
     fetchGameData();
   }, []);
 
-  if (loadingState) {
+  if (loadingState || !gameData) {
     return <div className="loading">Loading game...</div>;
   }
-
-  if (errorMessage) {
-    return <div className="error">{errorMessage}</div>;
-  }
-
+  if (errorMessage) return <div className="error">{errorMessage}</div>;
   return (
-    <HomePage>
-      <GameContext
-        value={{
-          gameData,
-          playerState,
-          setPlayerState,
-          setErrorMessage,
-        }}
-      >
-        {isInGame ? <Game /> : <Mainmenu setIsInGame={setIsInGame} MAIN_URL={MAIN_URL} />}
-      </GameContext>
-    </HomePage>
+    <GameContext
+      value={{
+        gameData,
+        setGameData,
+        GAME_ID,
+        MAIN_URL,
+        setPlayerState,
+        setErrorMessage,
+        setLoadingState,
+        playerState,
+      }}
+    >
+      <BrowserRouter>
+        <Routes>
+          <Route path="/editor" element={<Editor />} />
+          <Route path="/game" element={<Game />} />
+          <Route path="/" element={<Mainmenu />} />
+        </Routes>
+      </BrowserRouter>
+    </GameContext>
   );
 }
 

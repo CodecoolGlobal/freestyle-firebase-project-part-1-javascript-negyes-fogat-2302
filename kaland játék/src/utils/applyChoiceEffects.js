@@ -25,29 +25,16 @@ function applyChoiceEffects(player, effects = []) {
         break;
       }
 
-      case "removeItem": {
+      case "removeItem":
         newState.inventory = newState.inventory.filter(
           (itemId) => itemId !== effect.itemId,
         );
 
         break;
-      }
-
-      case "stat": {
-        const currentValue = newState.stats[effect.stat] ?? 0;
-
-        newState.stats[effect.stat] = currentValue + effect.value;
-
-        // Életerő és arany ne mehessen 0 alá
-        if (effect.stat === "stamina" || effect.stat === "gold") {
-          newState.stats[effect.stat] = Math.max(
-            0,
-            newState.stats[effect.stat],
-          );
-        }
-
+      case "stat":
+        if (["gold", "stamina"].includes(effect.stat)) newState.stats[effect.stat] = Math.max(0, newState.stats[effect.stat] + effect.value);
+        else newState.stats[effect.stat] += effect.value;
         break;
-      }
 
       default:
         console.warn(`Ismeretlen effect típus: ${effect.type}`);

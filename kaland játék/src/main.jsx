@@ -1,5 +1,6 @@
-import { StrictMode, useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
+import React, { StrictMode } from "react";
+import ReactDOM, { createRoot } from "react-dom/client";
+
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(

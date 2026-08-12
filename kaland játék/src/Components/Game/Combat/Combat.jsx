@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { GameContext } from "../../Context/GameContext";
+import { GameContext } from "../../../Context/GameContext";
 import applyEnemyRewards from "../../../utils/applyEnemyRewards";
 import "./Combat.css";
 

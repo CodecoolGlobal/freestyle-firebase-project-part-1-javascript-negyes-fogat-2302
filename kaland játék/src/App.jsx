@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import Mainmenu from "./Components/Main menu/Mainmenu";
 import Game from "./Components/Game/Game";
-import { GameContext } from "./Components/Context/GameContext";
+import { GameContext } from "./Context/GameContext";
 import Editor from "./Components/Editor/Editor";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AdminOnly from "./Components/Navigation/AdminOnly";
 import Protected from "./Components/Navigation/PlayerOnly";
 import GuestOnly from "./Components/Navigation/GuestOnly";
+import LogInPage from "./Components/LogInPage/LogInPage";
+import AuthProvider from "./Context/AuthProvider";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";
@@ -53,15 +55,18 @@ function App() {
     return <div className="loading">Loading game...</div>;
   }
   if (errorMessage) return <div className="error">{errorMessage}</div>;
-  return <GameContext value={{gameData, setGameData, GAME_ID,  MAIN_URL, setPlayerState, setErrorMessage, setLoadingState, playerState}}>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/editor" element={<Editor/>}/>
-        <Route path="/game" element={<Game/>}/>
-        <Route path="/" element={<Mainmenu/>}/>
-      </Routes>
-    </BrowserRouter>
-  </GameContext>
+  return <AuthProvider>
+    <GameContext value={{gameData, setGameData, GAME_ID,  MAIN_URL, setPlayerState, setErrorMessage, setLoadingState, playerState}}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/editor" element={<AdminOnly><Editor/></AdminOnly>}/>
+          <Route path="/game" element={<Protected><Game/></Protected>}/>
+          <Route path="login" element={<GuestOnly><LogInPage/></GuestOnly>}/>
+          <Route path="/" element={<Mainmenu/>}/>
+        </Routes>
+      </BrowserRouter>
+    </GameContext>
+  </AuthProvider>
 }
 
 export default App;

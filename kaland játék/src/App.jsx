@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Mainmenu from "./Components/Main menu/Mainmenu";
 import Game from "./Components/Game/Game";
 import { GameContext } from "./Components/Context/GameContext";
+import HomePage from "./Components/HomePage/HomePage";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";
@@ -65,20 +66,18 @@ function App() {
   }
 
   return (
-    <GameContext
-      value={{
-        gameData,
-        playerState,
-        setPlayerState,
-        setErrorMessage,
-      }}
-    >
-      {isInGame ? (
-        <Game />
-      ) : (
-        <Mainmenu setIsInGame={setIsInGame} MAIN_URL={MAIN_URL} />
-      )}
-    </GameContext>
+    <HomePage>
+      <GameContext
+        value={{
+          gameData,
+          playerState,
+          setPlayerState,
+          setErrorMessage,
+        }}
+      >
+        {isInGame ? <Game /> : <Mainmenu setIsInGame={setIsInGame} MAIN_URL={MAIN_URL} />}
+      </GameContext>
+    </HomePage>
   );
 }
 

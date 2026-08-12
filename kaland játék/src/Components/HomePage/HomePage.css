@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: white;
+}
+
+.homepage {
+  width: 100%;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+
+  padding: 60px;
+
+  background: linear-gradient(to bottom, #081b2c, #102f28, #111);
+}
+
+.hero-text {
+  max-width: 550px;
+}
+
+.hero-text h1 {
+  font-size: 70px;
+  margin-bottom: 10px;
+  color: #ff7a00;
+}
+
+.hero-text h2 {
+  font-size: 30px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.book-cover {
+  width: 320px;
+  border-radius: 8px;
+
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* BUTTON */
+
+.hero-button,
+.start-button {
+  display: inline-block;
+
+  margin-top: 20px;
+  padding: 15px 30px;
+
+  background-color: #ff7a00;
+
+  color: white;
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+.hero-button:hover,
+.start-button:hover {
+  transform: scale(1.05);
+  background-color: #ff9500;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  max-width: 1000px;
+
+  margin: auto;
+
+  padding: 80px 30px;
+}
+
+.section h2 {
+  font-size: 36px;
+
+  color: #ff7a00;
+
+  margin-bottom: 25px;
+}
+
+.section p {
+  font-size: 18px;
+  line-height: 1.7;
+
+  color: #ddd;
+}
+
+.dark-section {
+  max-width: 100%;
+
+  padding-left: calc((100% - 940px) / 2);
+  padding-right: calc((100% - 940px) / 2);
+
+  background-color: #181818;
+}
+
+/* CHOICES */
+
+.choices {
+  display: flex;
+
+  gap: 25px;
+
+  margin-top: 40px;
+}
+
+.choice-card {
+  flex: 1;
+
+  padding: 30px;
+
+  background-color: #1d1d1d;
+
+  border-radius: 12px;
+
+  font-size: 40px;
+
+  text-align: center;
+}
+
+.choice-card h3 {
+  font-size: 22px;
+  color: #ff7a00;
+}
+
+.choice-card p {
+  font-size: 16px;
+}
+
+/* START */
+
+.start-section {
+  padding: 120px 30px;
+
+  text-align: center;
+
+  background: linear-gradient(to bottom, #111, #0c281d);
+}
+
+.start-section h2 {
+  font-size: 45px;
+
+  color: #ff7a00;
+}
+
+.start-section p {
+  font-size: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+
+    text-align: center;
+
+    gap: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 45px;
+  }
+
+  .book-cover {
+    width: 240px;
+  }
+
+  .choices {
+    flex-direction: column;
+  }
+
+  .dark-section {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}

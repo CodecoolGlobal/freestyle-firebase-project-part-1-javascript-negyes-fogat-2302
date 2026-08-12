@@ -3,12 +3,16 @@ import Mainmenu from "./Components/Main menu/Mainmenu";
 import Game from "./Components/Game/Game";
 import { GameContext } from "./Components/Context/GameContext";
 import Editor from "./Components/Editor/Editor";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AdminOnly from "./Components/Navigation/AdminOnly";
+import Protected from "./Components/Navigation/PlayerOnly";
+import GuestOnly from "./Components/Navigation/GuestOnly";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";
 
 const GAME_ID = "-OzM91S97ekwjMqsBnv-";
-
+const ADMIN_UID = "Ou1UihDQVsgUXKldnsYJcF3tBbj2";
 const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
@@ -49,26 +53,15 @@ function App() {
     return <div className="loading">Loading game...</div>;
   }
   if (errorMessage) return <div className="error">{errorMessage}</div>;
-  if (isEditing) return  <GameContext value={{gameData:gameData, setGameData:setGameData, GAME_ID:GAME_ID,  MAIN_URL:MAIN_URL}}><Editor/></GameContext>
-  return (
-    <GameContext
-      value={{
-        gameData,
-        playerState,
-        setPlayerState,
-        setErrorMessage,
-        setLoadingState
-      }}
-    >
-      {
-        isInGame ? (
-          <Game />
-        ) : (
-          <Mainmenu setIsInGame={setIsInGame} setIsEditing={setIsEditing} MAIN_URL={MAIN_URL} />
-        )
-      }
-    </GameContext>
-  );
+  return <GameContext value={{gameData, setGameData, GAME_ID,  MAIN_URL, setPlayerState, setErrorMessage, setLoadingState, playerState}}>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/editor" element={<Editor/>}/>
+        <Route path="/game" element={<Game/>}/>
+        <Route path="/" element={<Mainmenu/>}/>
+      </Routes>
+    </BrowserRouter>
+  </GameContext>
 }
 
 export default App;

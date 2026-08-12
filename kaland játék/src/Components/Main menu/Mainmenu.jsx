@@ -10,9 +10,11 @@ import {
   equalTo,
   get,
 } from "firebase/database";
+import { useNavigate } from "react-router-dom";
 
-function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
-  const { setPlayerState, gameData, setErrorMessage, setLoadingState } = useContext(GameContext);
+function Mainmenu() {
+  const { setPlayerState, gameData, setErrorMessage, setLoadingState, MAIN_URL } = useContext(GameContext);
+  const navigate = useNavigate();
 
   const SAVE_URL = `${MAIN_URL}saves.json`;
 
@@ -35,7 +37,7 @@ function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
     };
 
     setPlayerState(startingState);
-    setIsInGame(true);
+    navigate("/game")
   }
 
   async function continueGame() {
@@ -70,14 +72,14 @@ function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
         inventory: matchingSave.saveData.inventory ?? [],
       }, setLoadingState(false));
 
-      setIsInGame(true);
+      navigate("/game")
     } catch (error) {
       setErrorMessage(error.message);
     }
   }
 
   function enterEditor(){
-    setIsEditing(true);
+      navigate("/editor")
   }
 
   return (

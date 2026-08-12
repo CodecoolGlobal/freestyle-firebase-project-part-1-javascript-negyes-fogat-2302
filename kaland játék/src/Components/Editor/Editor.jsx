@@ -14,12 +14,12 @@ function Editor() {
     offset: OffsetEdge,
   };
 
-  const getUniqueChoiceId = (sourceId, targetId) => {
-    const existingIds = gameData.sections.map(section => [...section.choices.map(choice => choice.id)])
+  const getUniqueChoiceId = (sourceId, targetId, existingEdges = edges) => {
+    const existingIds = existingEdges ? existingEdges.map(edge => edge.id) : []
     let base = `${sourceId}-${targetId}`;
     let candidate = base;
     let index = 1;
-    while (existingIds.has(candidate)) {
+    while (existingIds.includes(candidate)) {
       candidate = `${base}-${index}`;
       index += 1;
     }
@@ -168,7 +168,7 @@ function Editor() {
       section.choices?.forEach((choice) => {
         const pathOffset = 80 * nextEdges.filter((edge) => edge.source === section.id && edge.target === choice.nextSectionId).length;
         nextEdges.push({
-          id: choice.id,
+          id: getUniqueChoiceId(section.id, choice.nextSectionId, nextEdges),
           source: section.id,
           target: choice.nextSectionId,
           type: 'offset',
@@ -176,9 +176,9 @@ function Editor() {
         });
       });
     });
-
-    setNodes((prevNodes) => (nodesEqual(prevNodes, nextNodes) ? prevNodes : nextNodes));
+    
     setEdges((prevEdges) => (edgesEqual(prevEdges, nextEdges) ? prevEdges : nextEdges));
+    setNodes((prevNodes) => (nodesEqual(prevNodes, nextNodes) ? prevNodes : nextNodes));
   }, [gameData]);
 
   const onNodesChange = useCallback(

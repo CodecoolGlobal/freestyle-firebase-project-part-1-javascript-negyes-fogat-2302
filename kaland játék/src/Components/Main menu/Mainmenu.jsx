@@ -12,7 +12,7 @@ import {
 } from "firebase/database";
 
 function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
-  const { setPlayerState, gameData, setErrorMessage } = useContext(GameContext);
+  const { setPlayerState, gameData, setErrorMessage, setLoadingState } = useContext(GameContext);
 
   const SAVE_URL = `${MAIN_URL}saves.json`;
 
@@ -59,7 +59,7 @@ function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
       if (!matchingSave) {
         throw new Error("Nem található mentés ehhez a játékoshoz.");
       }
-
+      setLoadingState(true)
       setPlayerState({
         ...matchingSave.saveData,
 
@@ -68,7 +68,7 @@ function Mainmenu({ setIsInGame, MAIN_URL, setIsEditing }) {
         defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
 
         inventory: matchingSave.saveData.inventory ?? [],
-      });
+      }, setLoadingState(false));
 
       setIsInGame(true);
     } catch (error) {

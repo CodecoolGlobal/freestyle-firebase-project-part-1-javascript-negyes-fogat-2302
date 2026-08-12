@@ -63,8 +63,9 @@ function App() {
     <GameContext value={{gameData, setGameData, GAME_ID,  MAIN_URL, setPlayerState, setErrorMessage, setLoadingState, playerState}}>
       <BrowserRouter>
         <Routes>
-          <Route path="/editor" element={<Editor/>}/>
-          <Route path="/game" element={<Protected><Mainmenu/></Protected>}/>
+          <Route path="/editor" element={<AdminOnly><Editor/></AdminOnly>}/>
+          <Route path="/menu" element={<Protected><Mainmenu/></Protected>}/>
+          <Route path="/game" element={<Protected><Game/></Protected>}/>
           <Route path="/" element={<Protected><HomePage/></Protected>}/>
           <Route path="/login" element={<GuestOnly><LogInPage/></GuestOnly>}></Route>
         </Routes>

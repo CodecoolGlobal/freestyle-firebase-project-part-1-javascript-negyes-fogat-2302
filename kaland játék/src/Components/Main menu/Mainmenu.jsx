@@ -33,6 +33,7 @@ function Mainmenu() {
 
       completedPuzzleIds: [],
       defeatedEnemyIds: [],
+      usedChoiceIds: [],
 
       currentLocation: gameData.book.startSectionId,
     };

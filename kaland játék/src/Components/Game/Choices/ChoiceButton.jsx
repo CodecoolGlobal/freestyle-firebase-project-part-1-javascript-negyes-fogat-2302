@@ -9,16 +9,30 @@ function ChoiceButton({ choice }) {
   const requirementsMet =
     !choice.requirements || checkRequirements(choice.requirements, playerState);
 
+  const isSingleUseChoice = choice.id === "drink-potion";
+
+  const choiceWasUsed =
+    isSingleUseChoice && playerState.usedChoiceIds?.includes(choice.id);
+
   function handleClick() {
-    setPlayerState((prev) => {
-      if (choice.effects) {
-        return {
-          ...applyChoiceEffects(prev, choice.effects),
-          currentLocation: choice.nextSectionId,
-        };
-      } else {
-        return { ...prev, currentLocation: choice.nextSectionId };
-      }
+    if (choiceWasUsed) {
+      return;
+    }
+
+    setPlayerState((previousState) => {
+      const stateWithEffects = applyChoiceEffects(
+        previousState,
+        choice.effects ?? [],
+      );
+
+      return {
+        ...stateWithEffects,
+        currentLocation: choice.nextSectionId,
+
+        usedChoiceIds: isSingleUseChoice
+          ? [...(previousState.usedChoiceIds ?? []), choice.id]
+          : (previousState.usedChoiceIds ?? []),
+      };
     });
   }
 
@@ -27,7 +41,7 @@ function ChoiceButton({ choice }) {
       type="button"
       className="choice-button"
       onClick={handleClick}
-      disabled={!requirementsMet}
+      disabled={!requirementsMet || choiceWasUsed}
     >
       {choice.text}
 
@@ -35,6 +49,10 @@ function ChoiceButton({ choice }) {
         <span className="choice-requirement">
           A követelmények nem teljesülnek.
         </span>
+      )}
+
+      {choiceWasUsed && (
+        <span className="choice-requirement">Ezt már felhasználtad.</span>
       )}
     </button>
   );

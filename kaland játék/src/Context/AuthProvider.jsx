@@ -14,8 +14,7 @@ function AuthProvider({ children }) {
   const [user, loading] = useIdToken(auth);
   const [error, setError] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  user
-    ?.getIdTokenResult()
+  useEffect(() => {user?.getIdTokenResult()
     .then((idTokenResult) => {
       if (idTokenResult.claims.admin) {
         setIsAdmin(true);
@@ -23,7 +22,7 @@ function AuthProvider({ children }) {
     })
     .catch((error) => {
       console.log(error);
-    });
+    })},[user]);
 
   const signInWithCreds = useCallback((email, password) => {
     setError(null);

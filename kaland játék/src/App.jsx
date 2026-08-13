@@ -48,10 +48,10 @@ function App() {
     fetchGameData();
   }, []);
 
+  if (errorMessage) return <div className="error">{errorMessage}</div>;
   if (loadingState || !gameData) {
     return <div className="loading">Loading game...</div>;
   }
-  if (errorMessage) return <div className="error">{errorMessage}</div>;
   return (
     <AuthProvider>
       <GameContext

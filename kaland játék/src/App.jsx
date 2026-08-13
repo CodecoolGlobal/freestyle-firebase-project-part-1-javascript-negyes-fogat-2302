@@ -97,7 +97,7 @@ function App() {
                 </GuestOnly>
               }
             />
-            <Route path="/" element={<Mainmenu />} />
+            <Route path="/mainmenu" element={<Mainmenu />} />
           </Routes>
         </BrowserRouter>
       </GameContext>

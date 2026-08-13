@@ -3,14 +3,13 @@ import Mainmenu from "./Components/Main menu/Mainmenu";
 import Game from "./Components/Game/Game";
 import { GameContext } from "./Context/GameContext";
 import Editor from "./Components/Editor/Editor";
-import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AdminOnly from "./Components/Navigation/AdminOnly";
 import Protected from "./Components/Navigation/Protected";
 import GuestOnly from "./Components/Navigation/GuestOnly";
 import LogInPage from "./Components/LogInPage/LogInPage";
-import AuthProvider, { useAuth } from "./Context/AuthProvider";
+import AuthProvider from "./Context/AuthProvider";
 import HomePage from "./Components/HomePage/HomePage";
-import auth from "./firebase/auth";
 
 export const MAIN_URL =
   "https://negyes-fogat-game-default-rtdb.europe-west1.firebasedatabase.app/";

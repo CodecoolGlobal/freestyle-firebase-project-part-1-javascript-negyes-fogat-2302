@@ -1,21 +1,12 @@
 import Menubutton from "./Menubutton";
 import { GameContext } from "../../Context/GameContext";
-import { useContext, useEffect, useState } from "react";
-import { MAIN_URL } from "../../App";
-import {
-  getDatabase,
-  query,
-  ref,
-  orderByChild,
-  equalTo,
-  get,
-} from "firebase/database";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
 import "./Mainmenu.css";
 
 function Mainmenu() {
-  const {isAdmin} = useAuth();
+  const { isAdmin } = useAuth();
   const {
     setPlayerState,
     gameData,
@@ -101,7 +92,6 @@ function Mainmenu() {
 
   async function backToLogin() {
     await signOut();
-    //navigate("/login");
   }
 
   return (

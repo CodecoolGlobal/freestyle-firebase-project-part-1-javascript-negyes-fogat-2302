@@ -5,9 +5,15 @@ import PlayerStats from "./PlayerStats/PlayerStats";
 import Puzzle from "./Puzzle/Puzzle";
 import Combat from "./Combat/Combat";
 import "./Game.css";
+import { useNavigate } from "react-router-dom";
 
 function Game() {
   const { gameData, playerState, setPlayerState } = useContext(GameContext);
+  const navigate = useNavigate();
+
+  function backButton() {
+    navigate("/");
+  }
 
   if (!gameData || !playerState?.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
@@ -65,6 +71,7 @@ function Game() {
 
   return (
     <main className="game">
+      <button onClick={backButton}>Back to Main menu</button>
       <PlayerStats />
 
       <div className="game-content">

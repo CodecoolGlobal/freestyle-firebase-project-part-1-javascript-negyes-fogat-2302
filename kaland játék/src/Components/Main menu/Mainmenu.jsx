@@ -14,8 +14,14 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
 
 function Mainmenu() {
-  const { setPlayerState, gameData, setErrorMessage, setLoadingState, MAIN_URL } = useContext(GameContext);
-  const { signOut } = useAuth()
+  const {
+    setPlayerState,
+    gameData,
+    setErrorMessage,
+    setLoadingState,
+    MAIN_URL,
+  } = useContext(GameContext);
+  const { signOut } = useAuth();
   const navigate = useNavigate();
 
   const SAVE_URL = `${MAIN_URL}saves.json`;
@@ -39,7 +45,7 @@ function Mainmenu() {
     };
 
     setPlayerState(startingState);
-    navigate("/game")
+    navigate("/game");
   }
 
   async function continueGame() {
@@ -63,25 +69,33 @@ function Mainmenu() {
       if (!matchingSave) {
         throw new Error("Nem található mentés ehhez a játékoshoz.");
       }
-      setLoadingState(true)
-      setPlayerState({
-        ...matchingSave.saveData,
+      setLoadingState(true);
+      setPlayerState(
+        {
+          ...matchingSave.saveData,
 
-        completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
+          completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
 
-        defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
+          defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
 
-        inventory: matchingSave.saveData.inventory ?? [],
-      }, setLoadingState(false));
+          inventory: matchingSave.saveData.inventory ?? [],
+        },
+        setLoadingState(false),
+      );
 
-      navigate("/game")
+      navigate("/game");
     } catch (error) {
       setErrorMessage(error.message);
     }
   }
 
-  function enterEditor(){
-      navigate("/editor")
+  function enterEditor() {
+    navigate("/editor");
+  }
+
+  function backToLogin() {
+    signOut();
+    navigate("/login");
   }
 
   return (
@@ -89,7 +103,7 @@ function Mainmenu() {
       <Menubutton text={"New adventure"} onClick={startNewGame} />
       <Menubutton text={"Continue adventure"} onClick={continueGame} />
       <Menubutton text={"Enter editor"} onClick={enterEditor} />
-      <Menubutton text={"Log out"} onClick={signOut} />
+      <Menubutton text={"Log out"} onClick={backToLogin} />
     </>
   );
 }

@@ -4,8 +4,7 @@ import applyEnemyRewards from "../../../utils/applyEnemyRewards";
 import "./Combat.css";
 
 function Combat({ enemy, nextSectionId }) {
-  const { gameData, playerState, setPlayerState } =
-    useContext(GameContext);
+  const { gameData, playerState, setPlayerState } = useContext(GameContext);
 
   // Temporary player stats.
   // These can later be moved into a separate player data component.
@@ -31,7 +30,7 @@ function Combat({ enemy, nextSectionId }) {
   const [enemyHP, setEnemyHP] = useState(enemyStats.stamina);
 
   const [message, setMessage] = useState(
-    `Egy ${enemyStats.name} állja el az utadat!`
+    `Egy ${enemyStats.name} állja el az utadat!`,
   );
 
   const [combatEnded, setCombatEnded] = useState(false);
@@ -81,9 +80,7 @@ function Combat({ enemy, nextSectionId }) {
 
     // Normal damage = damage stat + d6
     // Critical damage = damage stat + (d6 * 2)
-    const damage = critical
-      ? attacker.damage + d6 * 2
-      : attacker.damage + d6;
+    const damage = critical ? attacker.damage + d6 * 2 : attacker.damage + d6;
 
     return {
       hit: true,
@@ -104,36 +101,28 @@ function Combat({ enemy, nextSectionId }) {
     // PLAYER ATTACK
     // ==========================================
 
-    const playerAttack = performAttack(
-      playerStats,
-      enemyStats
-    );
+    const playerAttack = performAttack(playerStats, enemyStats);
 
     if (!playerAttack.hit) {
       if (playerAttack.d20 === 1) {
-        setMessage(
-          "Kritikus hiba! Elvétetted a támadást."
-        );
+        setMessage("Kritikus hiba! Elvétetted a támadást.");
       } else {
         setMessage(
-          `Elvétetted a támadást! (${playerAttack.d20} + ${playerStats.attack} = ${playerAttack.attackRoll})`
+          `Elvétetted a támadást! (${playerAttack.d20} + ${playerStats.attack} = ${playerAttack.attackRoll})`,
         );
       }
     } else {
-      const newEnemyHP = Math.max(
-        0,
-        enemyHP - playerAttack.damage
-      );
+      const newEnemyHP = Math.max(0, enemyHP - playerAttack.damage);
 
       setEnemyHP(newEnemyHP);
 
       if (playerAttack.critical) {
         setMessage(
-          `KRITIKUS TALÁLAT! ${playerAttack.d20}-at dobtál. ${playerAttack.damage} sebzést okoztál!`
+          `KRITIKUS TALÁLAT! ${playerAttack.d20}-at dobtál. ${playerAttack.damage} sebzést okoztál!`,
         );
       } else {
         setMessage(
-          `Talált! ${playerAttack.d20} + ${playerStats.attack} = ${playerAttack.attackRoll}. ${playerAttack.damage} sebzést okoztál.`
+          `Talált! ${playerAttack.d20} + ${playerStats.attack} = ${playerAttack.attackRoll}. ${playerAttack.damage} sebzést okoztál.`,
         );
       }
 
@@ -144,15 +133,11 @@ function Combat({ enemy, nextSectionId }) {
         const goldReward = enemy.goldReward ?? 0;
         const droppedItems = enemy.dropItemIds ?? [];
 
-        const droppedItemNames = droppedItems.map(
-          (itemId) => {
-            const item = gameData.items.find(
-              (item) => item.id === itemId
-            );
+        const droppedItemNames = droppedItems.map((itemId) => {
+          const item = gameData.items.find((item) => item.id === itemId);
 
-            return item?.name ?? itemId;
-          }
-        );
+          return item?.name ?? itemId;
+        });
 
         let rewardMessage = `Legyőzted: ${enemyStats.name}!`;
 
@@ -161,9 +146,7 @@ function Combat({ enemy, nextSectionId }) {
         }
 
         if (droppedItemNames.length > 0) {
-          rewardMessage += ` Tárgyat találtál: ${droppedItemNames.join(
-            ", "
-          )}.`;
+          rewardMessage += ` Tárgyat találtál: ${droppedItemNames.join(", ")}.`;
         }
 
         setMessage(rewardMessage);
@@ -176,10 +159,7 @@ function Combat({ enemy, nextSectionId }) {
     // ENEMY ATTACK
     // ==========================================
 
-    const enemyAttack = performAttack(
-      enemyStats,
-      playerStats
-    );
+    const enemyAttack = performAttack(enemyStats, playerStats);
 
     if (!enemyAttack.hit) {
       setMessage((previousMessage) => {
@@ -190,19 +170,13 @@ function Combat({ enemy, nextSectionId }) {
           );
         }
 
-        return (
-          previousMessage +
-          ` ${enemyStats.name} elvétette a támadást.`
-        );
+        return previousMessage + ` ${enemyStats.name} elvétette a támadást.`;
       });
 
       return;
     }
 
-    const newPlayerHP = Math.max(
-      0,
-      playerHP - enemyAttack.damage
-    );
+    const newPlayerHP = Math.max(0, playerHP - enemyAttack.damage);
 
     setPlayerState((previousState) => ({
       ...previousState,
@@ -214,9 +188,7 @@ function Combat({ enemy, nextSectionId }) {
     }));
 
     if (newPlayerHP === 0) {
-      setMessage(
-        `${enemyStats.name} legyőzött téged.`
-      );
+      setMessage(`${enemyStats.name} legyőzött téged.`);
 
       setCombatEnded(true);
 
@@ -240,31 +212,30 @@ function Combat({ enemy, nextSectionId }) {
 
   function handleContinue() {
     setPlayerState((previousState) => {
-      const stateWithRewards = applyEnemyRewards(
-        previousState,
-        enemy
-      );
+      const stateWithRewards = applyEnemyRewards(previousState, enemy);
 
       return {
         ...stateWithRewards,
-        currentLocation:
-          nextSectionId ??
-          stateWithRewards.currentLocation,
+        currentLocation: nextSectionId ?? stateWithRewards.currentLocation,
       };
     });
   }
 
   function handleRestart() {
-    setPlayerState((previousState) => ({
-      ...previousState,
-
+    const startingState = {
       stats: {
-        ...previousState.stats,
-        stamina: previousState.maxStamina ?? 20,
+        ...gameData.player.startingStats,
       },
 
-      currentLocation: "gate",
-    }));
+      inventory: [...gameData.player.startInventoryItemIds],
+
+      completedPuzzleIds: [],
+      defeatedEnemyIds: [],
+
+      currentLocation: gameData.book.startSectionId,
+    };
+
+    setPlayerState(startingState);
   }
 
   const playerDefeated = playerHP === 0;
@@ -275,9 +246,7 @@ function Combat({ enemy, nextSectionId }) {
     <section className="combat">
       <h2>Harc</h2>
 
-      <p className="combat-message">
-        {message}
-      </p>
+      <p className="combat-message">{message}</p>
 
       <div className="combatants">
         <article className="combatant">
@@ -290,8 +259,7 @@ function Combat({ enemy, nextSectionId }) {
           />
 
           <p>
-            Életerő: {playerHP}/
-            {playerState.maxStamina ?? 20}
+            Életerő: {playerHP}/{playerState.maxStamina ?? 20}
           </p>
 
           <p>Damage: {playerStats.damage}</p>
@@ -325,28 +293,19 @@ function Combat({ enemy, nextSectionId }) {
       </div>
 
       {!combatEnded && (
-        <button
-          type="button"
-          onClick={handleAttack}
-        >
+        <button type="button" onClick={handleAttack}>
           Támadás
         </button>
       )}
 
       {combatEnded && !playerDefeated && (
-        <button
-          type="button"
-          onClick={handleContinue}
-        >
+        <button type="button" onClick={handleContinue}>
           Tovább
         </button>
       )}
 
       {combatEnded && playerDefeated && (
-        <button
-          type="button"
-          onClick={handleRestart}
-        >
+        <button type="button" onClick={handleRestart}>
           Újrakezdés
         </button>
       )}

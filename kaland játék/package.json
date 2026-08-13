@@ -12,7 +12,7 @@
   "dependencies": {
     "@xyflow/react": "^12.11.2",
     "firebase": "^12.17.1",
-    "firebase-admin": "^12.1.1",
+    "firebase-admin": "^14.2.0",
     "nodemon": "^3.1.14",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

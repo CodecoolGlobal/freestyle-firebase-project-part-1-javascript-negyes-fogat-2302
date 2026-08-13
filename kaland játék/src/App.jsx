@@ -56,18 +56,52 @@ function App() {
     return <div className="loading">Loading game...</div>;
   }
   if (errorMessage) return <div className="error">{errorMessage}</div>;
-  return <AuthProvider>
-    <GameContext value={{gameData, setGameData, GAME_ID,  MAIN_URL, setPlayerState, setErrorMessage, setLoadingState, playerState}}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/editor" element={<AdminOnly><Editor/></AdminOnly>}/>
-          <Route path="/game" element={<Protected><Game/></Protected>}/>
-          <Route path="login" element={<GuestOnly><LogInPage/></GuestOnly>}/>
-          <Route path="/" element={<Mainmenu/>}/>
-        </Routes>
-      </BrowserRouter>
-    </GameContext>
-  </AuthProvider>
+  return (
+    <AuthProvider>
+      <GameContext
+        value={{
+          gameData,
+          setGameData,
+          GAME_ID,
+          MAIN_URL,
+          setPlayerState,
+          setErrorMessage,
+          setLoadingState,
+          playerState,
+        }}
+      >
+        <BrowserRouter>
+          <Routes>
+            <Route
+              path="/editor"
+              element={
+                <AdminOnly>
+                  <Editor />
+                </AdminOnly>
+              }
+            />
+            <Route
+              path="/game"
+              element={
+                <Protected>
+                  <Game />
+                </Protected>
+              }
+            />
+            <Route
+              path="login"
+              element={
+                <GuestOnly>
+                  <LogInPage />
+                </GuestOnly>
+              }
+            />
+            <Route path="/" element={<Mainmenu />} />
+          </Routes>
+        </BrowserRouter>
+      </GameContext>
+    </AuthProvider>
+  );
 }
 
 export default App;

@@ -69,6 +69,21 @@ function Game() {
     }));
   }
 
+  function handleContinueAfterCompletedPuzzle() {
+    const nextSectionId = gameData.puzzles.find(
+      (puzzle) => puzzle.id === currentSection.puzzleId,
+    )?.success?.nextSectionId;
+
+    if (!nextSectionId) {
+      return;
+    }
+
+    setPlayerState((previousState) => ({
+      ...previousState,
+      currentLocation: nextSectionId,
+    }));
+  }
+
   return (
     <main className="game">
       <button onClick={backButton}>Back to Main menu</button>
@@ -82,7 +97,12 @@ function Game() {
 
         {/* Puzzle was already completed */}
         {puzzleWasCompleted && (
-          <p className="completed-message">Ezt a rejtvényt már megfejtetted.</p>
+          <div className="completed-message">
+            <p>Ezt a rejtvényt már megfejtetted.</p>
+            <button type="button" onClick={handleContinueAfterCompletedPuzzle}>
+              Tovább a megnyílt úton
+            </button>
+          </div>
         )}
 
         {/* Active puzzle */}

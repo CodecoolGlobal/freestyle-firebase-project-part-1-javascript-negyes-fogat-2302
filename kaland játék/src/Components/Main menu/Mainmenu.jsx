@@ -93,8 +93,8 @@ function Mainmenu() {
     navigate("/editor");
   }
 
-  function backToLogin() {
-    signOut();
+  async function backToLogin() {
+    await signOut();
     navigate("/login");
   }
 

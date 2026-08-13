@@ -6,7 +6,7 @@ import { useAuth } from "../../Context/AuthProvider";
 import "./Mainmenu.css";
 
 function Mainmenu() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, user, signOut } = useAuth();
   const {
     setPlayerState,
     gameData,
@@ -14,7 +14,6 @@ function Mainmenu() {
     setLoadingState,
     MAIN_URL,
   } = useContext(GameContext);
-  const { signOut } = useAuth();
   const navigate = useNavigate();
 
   const SAVE_URL = `${MAIN_URL}saves.json`;
@@ -44,6 +43,7 @@ function Mainmenu() {
 
   async function continueGame() {
     try {
+      setLoadingState(true);
       const response = await fetch(SAVE_URL);
 
       if (!response.ok) {
@@ -57,27 +57,22 @@ function Mainmenu() {
       }
 
       const matchingSave = Object.values(saves).find(
-        (save) => save.playerId === "test",
+        (save) => save.playerId === user.uid,
       );
 
       if (!matchingSave) {
         throw new Error("Nem található mentés ehhez a játékoshoz.");
       }
-      setLoadingState(true);
-      setPlayerState(
-        {
-          ...matchingSave.saveData,
+      setPlayerState({
+        ...matchingSave.saveData,
 
-          completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
+        completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
 
-          defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
+        defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
 
-          inventory: matchingSave.saveData.inventory ?? [],
-        },
-        setLoadingState(false),
-      );
-
-      navigate("/game");
+        inventory: matchingSave.saveData.inventory ?? [],
+      });
+      (setLoadingState(false), navigate("/game"));
     } catch (error) {
       setErrorMessage(error.message);
     }
@@ -102,7 +97,10 @@ function Mainmenu() {
         <h1>Válaszd ki az utadat</h1>
         <div className="main-menu__actions">
           <Menubutton text={"Új kaland"} onClick={startNewGame} />
-          <Menubutton text={"Kaland folytatása"} onClick={continueGame} />
+          <Menubutton
+            text={"Mentett kaland folytatása"}
+            onClick={continueGame}
+          />
           <Menubutton text={"A játék világa"} onClick={openHomePage} />
           {isAdmin && <Menubutton text={"Szerkesztő"} onClick={enterEditor} />}
           <Menubutton text={"Kijelentkezés"} onClick={backToLogin} />

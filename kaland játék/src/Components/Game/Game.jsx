@@ -6,6 +6,7 @@ import Puzzle from "./Puzzle/Puzzle";
 import Combat from "./Combat/Combat";
 import "./Game.css";
 import { useNavigate } from "react-router-dom";
+import SaveButton from "../SaveButton";
 
 function Game() {
   const { gameData, playerState, setPlayerState } = useContext(GameContext);
@@ -114,6 +115,7 @@ function Game() {
   return (
     <main className="game">
       <button onClick={backButton}>Back to Main menu</button>
+      <SaveButton />
       <PlayerStats />
 
       <div className="game-content">

@@ -2,6 +2,8 @@ import { ReactFlow, applyNodeChanges, applyEdgeChanges, addEdge } from '@xyflow/
 import '@xyflow/react/dist/style.css';
 import { useEffect, useState, useCallback, useContext } from 'react';
 import EditorPanel from './Shared/EditorPanel';
+import './styles/editor-flow.css';
+import './styles/editor-toolbar.css';
 import { GameContext } from '../../Context/GameContext';
 import OffsetEdge from './Flow Components/OffsetEdge';
 import { useAuth } from '../../Context/AuthProvider';
@@ -309,8 +311,8 @@ function Editor() {
 
   return (
     <>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-        <div style={{ display: 'flex', gap: 8 }}>
+      <div className="editor-toolbar">
+        <div className="toolbar-left">
           <button type="button" onClick={() => navigate('/') }>
             Vissza a főmenübe
           </button>
@@ -320,20 +322,24 @@ function Editor() {
         </div>
         <button type="button" onClick={handleSaveClick}>Save Changes</button>
       </div>
-      <div style={{ width: '100vw', height: '70vh' }}>
-        <ReactFlow
-          nodes={nodes}
-          edges={edges}
-          edgeTypes={edgeTypes}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
-          onConnect={onConnect}
-          fitView
-          onNodeClick={handleNodeClick}
-          onEdgeClick={handleEdgeClick}
-        />
+
+      <div className="editor-wrapper">
+        <div className="editor-canvas">
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            edgeTypes={edgeTypes}
+            onNodesChange={onNodesChange}
+            onEdgesChange={onEdgesChange}
+            onConnect={onConnect}
+            fitView
+            onNodeClick={handleNodeClick}
+            onEdgeClick={handleEdgeClick}
+          />
+        </div>
+
+        {editTarget && <EditorPanel target={editTarget} onClose={() => setEditTarget(null)} />}
       </div>
-      {editTarget && <EditorPanel target={editTarget} onClose={() => setEditTarget(null)} />}
     </>
   );
 }

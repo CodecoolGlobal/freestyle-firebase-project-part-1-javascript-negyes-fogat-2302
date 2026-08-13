@@ -10,6 +10,11 @@ function PlayerStats() {
 
   return (
     <aside className="player-stats">
+      <img
+        className="player-portrait"
+        src="/characters/player-adventurer.png"
+        alt="A játékos kalandozó"
+      />
       <h2>Játékos</h2>
 
       <div className="stat-list">

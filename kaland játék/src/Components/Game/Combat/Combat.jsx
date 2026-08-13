@@ -268,6 +268,8 @@ function Combat({ enemy, nextSectionId }) {
   }
 
   const playerDefeated = playerHP === 0;
+  const enemyImageUrl =
+    enemy.id === "bone-wolf" ? "/enemies/bone-wolf.png" : enemy.imageUrl;
 
   return (
     <section className="combat">
@@ -280,6 +282,12 @@ function Combat({ enemy, nextSectionId }) {
       <div className="combatants">
         <article className="combatant">
           <h3>Játékos</h3>
+
+          <img
+            className="combatant-player-image"
+            src="/characters/player-adventurer.png"
+            alt="A játékos kalandozó"
+          />
 
           <p>
             Életerő: {playerHP}/
@@ -295,10 +303,13 @@ function Combat({ enemy, nextSectionId }) {
         <article className="combatant">
           <h3>{enemyStats.name}</h3>
 
-          {enemy.imageUrl && (
+          {enemyImageUrl && (
             <img
-              src={enemy.imageUrl}
+              src={enemyImageUrl}
               alt={enemyStats.name}
+              onError={(event) => {
+                event.currentTarget.src = "/enemies/bone-wolf.png";
+              }}
             />
           )}
 

@@ -1,5 +1,6 @@
 import "./HomePage.css";
 import bookCover from "../../assets/halallabirintus.jpg";
+import { Link } from "react-router-dom";
 
 function HomePage() {
   return (
@@ -112,9 +113,9 @@ function HomePage() {
 
         <p>Vajon sikerül élve kijutnod a Halállabirintusból?</p>
 
-        <a href="/menu" className="start-button">
+        <Link to="/" className="start-button">
           Belépek a labirintusba
-        </a>
+        </Link>
       </section>
     </main>
   );

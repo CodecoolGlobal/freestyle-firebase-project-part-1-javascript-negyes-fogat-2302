@@ -94,6 +94,7 @@ function App() {
                 </GuestOnly>
               }
             />
+            <Route path="/home" element={<HomePage />} />
             <Route path="/" element={<Protected><Mainmenu/></Protected>} />
           </Routes>
         </BrowserRouter>

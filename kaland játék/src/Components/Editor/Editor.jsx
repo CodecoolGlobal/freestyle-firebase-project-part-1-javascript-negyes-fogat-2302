@@ -4,9 +4,11 @@ import { useEffect, useState, useCallback, useContext } from 'react';
 import EditorPanel from './Shared/EditorPanel';
 import { GameContext } from '../../Context/GameContext';
 import OffsetEdge from './Flow Components/OffsetEdge';
+import { useNavigate } from 'react-router-dom';
 
 function Editor() {
   const { gameData, setGameData, GAME_ID, MAIN_URL } = useContext(GameContext);
+  const navigate = useNavigate();
   const [nodes, setNodes] = useState([]);
   const [edges, setEdges] = useState([]);
   const [editTarget, setEditTarget] = useState(null);
@@ -305,12 +307,15 @@ function Editor() {
   return (
     <>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
-        <button type="button" onClick={handleAddNode}>
-          + Add Node
-        </button>
-        <button type="button" onClick={handleSaveClick}>
-          Save Changes
-        </button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" onClick={() => navigate('/') }>
+            Vissza a főmenübe
+          </button>
+          <button type="button" onClick={handleAddNode}>
+            + Add Node
+          </button>
+        </div>
+        <button type="button" onClick={handleSaveClick}>Save Changes</button>
       </div>
       <div style={{ width: '100vw', height: '70vh' }}>
         <ReactFlow

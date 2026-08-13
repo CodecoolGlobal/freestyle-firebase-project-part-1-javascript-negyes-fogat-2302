@@ -19,13 +19,12 @@ const GAME_ID = "-OzM91S97ekwjMqsBnv-";
 const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
-  
   const [playerState, setPlayerState] = useState({});
-  
+
   const [gameData, setGameData] = useState(null);
   const [loadingState, setLoadingState] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  
+
   useEffect(() => {
     async function fetchGameData() {
       try {
@@ -95,7 +94,14 @@ function App() {
               }
             />
             <Route path="/home" element={<HomePage />} />
-            <Route path="/" element={<Protected><Mainmenu/></Protected>} />
+            <Route
+              path="/"
+              element={
+                <Protected>
+                  <Mainmenu />
+                </Protected>
+              }
+            />
           </Routes>
         </BrowserRouter>
       </GameContext>

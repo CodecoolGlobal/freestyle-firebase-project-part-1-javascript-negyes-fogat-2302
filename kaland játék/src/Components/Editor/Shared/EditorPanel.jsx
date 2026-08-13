@@ -1,5 +1,6 @@
 import EdgeEditor from "../EdgeEditor/EdgeEditor"
 import NodeEditor from "../NodeEditor/NodeEditor"
+import '../styles/editor-panel.css'
 
 function EditorPanel({ target, onClose }) {
     function chooseEditorType() {

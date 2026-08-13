@@ -21,7 +21,7 @@ function RequirementList({ requirements, onChange }) {
             ...requirements,
             {
                 type: "hasItem",
-                itemId: ""
+                itemId: null
             }
         ]);
     }

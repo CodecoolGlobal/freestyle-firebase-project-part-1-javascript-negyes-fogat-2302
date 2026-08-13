@@ -1,7 +1,10 @@
 import InputField from '../Shared/InputField';
 import RequirementList from './RequirementList';
+import { useContext } from 'react';
+import { GameContext } from '../../../Context/GameContext';
 
 function EdgeEditor({ choice, onChange, onDelete }) {
+    const { gameData } = useContext(GameContext);
     const updateChoice = (changes) => {
         onChange({
             ...choice,
@@ -35,7 +38,7 @@ function EdgeEditor({ choice, onChange, onDelete }) {
             updated.stat = 'stamina';
             updated.value = 0;
         } else {
-            updated.itemId = '';
+            updated.itemId = null;
         }
         updateEffect(index, { ...choice.effects[index], ...updated });
     };
@@ -99,12 +102,15 @@ function EdgeEditor({ choice, onChange, onDelete }) {
                                 />
                             </>
                         ) : (
-                            <input
-                                type="text"
-                                placeholder="Item ID"
+                            <select
                                 value={effect.itemId ?? ''}
-                                onChange={(e) => updateEffect(index, { ...effect, itemId: e.target.value })}
-                            />
+                                onChange={(e) => updateEffect(index, { ...effect, itemId: e.target.value === '' ? null : e.target.value })}
+                            >
+                                <option value="">None</option>
+                                {gameData?.items?.map((item) => (
+                                    <option key={item.id} value={item.id}>{item.name}</option>
+                                ))}
+                            </select>
                         )}
                         <button type="button" onClick={() => removeEffect(index)}>
                             Remove

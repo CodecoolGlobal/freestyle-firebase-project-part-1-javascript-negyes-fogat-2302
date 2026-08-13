@@ -1,4 +1,10 @@
-import { createContext, useState, useCallback, useContext } from "react";
+import {
+  createContext,
+  useState,
+  useCallback,
+  useContext,
+  useEffect,
+} from "react";
 import { useIdToken } from "react-firebase-hooks/auth";
 import auth from "../firebase/auth";
 import {
@@ -14,15 +20,18 @@ function AuthProvider({ children }) {
   const [user, loading] = useIdToken(auth);
   const [error, setError] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  useEffect(() => {user?.getIdTokenResult()
-    .then((idTokenResult) => {
-      if (idTokenResult.claims.admin) {
-        setIsAdmin(true);
-      }
-    })
-    .catch((error) => {
-      console.log(error);
-    })},[user]);
+  useEffect(() => {
+    user
+      ?.getIdTokenResult()
+      .then((idTokenResult) => {
+        if (idTokenResult.claims.admin) {
+          setIsAdmin(true);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [user]);
 
   const signInWithCreds = useCallback((email, password) => {
     setError(null);

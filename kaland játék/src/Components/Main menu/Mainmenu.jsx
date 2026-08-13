@@ -94,7 +94,7 @@ function Mainmenu() {
   }
 
   function backToLogin() {
-    signOut;
+    signOut();
     navigate("/login");
   }
 

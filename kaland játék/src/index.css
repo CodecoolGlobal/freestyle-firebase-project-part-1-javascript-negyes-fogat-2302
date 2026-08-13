@@ -104,7 +104,22 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   padding: 2rem;
 }
 
-.game > button { grid-column: 1 / -1; justify-self: start; padding: 0.5rem 0.85rem; font-size: 0.9rem; }
+.game-toolbar {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.game-toolbar > button,
+.game-toolbar button {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+.game-toolbar > div { display: flex; align-items: center; gap: 0.6rem; }
+.game-toolbar p { margin: 0; color: #d6efca; font-size: 0.85rem; }
 
 .player-stats {
   align-self: start;
@@ -189,6 +204,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 @media (max-width: 760px) {
   .game { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+  .game-toolbar { flex-wrap: wrap; }
   .player-stats { order: 2; }
   .game-content { order: 1; }
 }

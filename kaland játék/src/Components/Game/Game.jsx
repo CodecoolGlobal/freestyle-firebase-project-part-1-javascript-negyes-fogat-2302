@@ -114,8 +114,12 @@ function Game() {
 
   return (
     <main className="game">
-      <button onClick={backButton}>Back to Main menu</button>
-      <SaveButton />
+      <div className="game-toolbar">
+        <button type="button" onClick={backButton}>
+          Back to Main menu
+        </button>
+        <SaveButton />
+      </div>
       <PlayerStats />
 
       <div className="game-content">

@@ -2,10 +2,10 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
 
 function Protected(props) {
-  const user = useAuth();
+  const {user} = useAuth();
 
   if (!user) {
-    return <Navigate to="/" />
+    return <Navigate to="/login" />
   }
 
   return <>{props.children}</>;

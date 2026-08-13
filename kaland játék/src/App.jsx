@@ -5,10 +5,10 @@ import { GameContext } from "./Context/GameContext";
 import Editor from "./Components/Editor/Editor";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AdminOnly from "./Components/Navigation/AdminOnly";
-import Protected from "./Components/Navigation/PlayerOnly";
+import Protected from "./Components/Navigation/Protected";
 import GuestOnly from "./Components/Navigation/GuestOnly";
 import LogInPage from "./Components/LogInPage/LogInPage";
-import AuthProvider from "./Context/AuthProvider";
+import AuthProvider, { useAuth } from "./Context/AuthProvider";
 import HomePage from "./Components/HomePage/HomePage";
 
 export const MAIN_URL =
@@ -19,6 +19,7 @@ const ADMIN_UID = "Ou1UihDQVsgUXKldnsYJcF3tBbj2";
 const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
+  const user = useAuth();
   const [isInGame, setIsInGame] = useState(false);
 
   const [playerState, setPlayerState] = useState({});

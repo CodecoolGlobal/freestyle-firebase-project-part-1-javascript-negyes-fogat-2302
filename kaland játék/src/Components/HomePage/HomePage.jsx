@@ -1,5 +1,5 @@
-import "../HomePage.css";
-import bookCover from "../assets/halallabirintus.jpg";
+import "./HomePage.css";
+import bookCover from "../../assets/halallabirintus.jpg";
 
 function HomePage() {
   return (
@@ -112,7 +112,7 @@ function HomePage() {
 
         <p>Vajon sikerül élve kijutnod a Halállabirintusból?</p>
 
-        <a href="/game" className="start-button">
+        <a href="/menu" className="start-button">
           Belépek a labirintusba
         </a>
       </section>

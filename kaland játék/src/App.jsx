@@ -94,7 +94,8 @@ function App() {
                 </GuestOnly>
               }
             />
-            <Route path="/" element={<Protected><Mainmenu/></Protected>} />
+            <Route path="/" element={<Protected><HomePage/></Protected>} />
+            <Route path="/menu" element={<Protected><Mainmenu/></Protected>} />
           </Routes>
         </BrowserRouter>
       </GameContext>

@@ -1,0 +1,29 @@
+.main-menu {
+  display: grid;
+  min-height: 100vh;
+  padding: 1.5rem;
+  place-items: center;
+}
+
+.main-menu__panel {
+  width: min(100%, 460px);
+  padding: clamp(2rem, 7vw, 4rem);
+  border: 1px solid rgba(204, 167, 96, 0.52);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(26, 38, 37, 0.96), rgba(13, 18, 18, 0.98));
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.main-menu__eyebrow {
+  margin: 0;
+  color: #d7b573;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.main-menu h1 { margin: 0.55rem 0 2rem; color: #fff1d3; }
+.main-menu__actions { display: grid; gap: 0.85rem; }
+.main-menu__actions .menu-button { width: 100%; font-size: 1.05rem; }

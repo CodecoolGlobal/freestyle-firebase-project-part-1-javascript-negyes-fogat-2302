@@ -1,20 +1,12 @@
 import Menubutton from "./Menubutton";
 import { GameContext } from "../../Context/GameContext";
-import { useContext, useEffect, useState } from "react";
-import { MAIN_URL } from "../../App";
-import {
-  getDatabase,
-  query,
-  ref,
-  orderByChild,
-  equalTo,
-  get,
-} from "firebase/database";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
+import "./Mainmenu.css";
 
 function Mainmenu() {
-  const {isAdmin} = useAuth();
+  const { isAdmin } = useAuth();
   const {
     setPlayerState,
     gameData,
@@ -94,18 +86,28 @@ function Mainmenu() {
     navigate("/editor");
   }
 
+  function openHomePage() {
+    navigate("/home");
+  }
+
   async function backToLogin() {
     await signOut();
-    //navigate("/login");
   }
 
   return (
-    <>
-      <Menubutton text={"New adventure"} onClick={startNewGame} />
-      <Menubutton text={"Continue adventure"} onClick={continueGame} />
-      {isAdmin && <Menubutton text={"Enter editor"} onClick={enterEditor} />}
-      <Menubutton text={"Log out"} onClick={backToLogin} />
-    </>
+    <main className="main-menu">
+      <section className="main-menu__panel">
+        <p className="main-menu__eyebrow">Halállabirintus</p>
+        <h1>Válaszd ki az utadat</h1>
+        <div className="main-menu__actions">
+          <Menubutton text={"Új kaland"} onClick={startNewGame} />
+          <Menubutton text={"Kaland folytatása"} onClick={continueGame} />
+          <Menubutton text={"A játék világa"} onClick={openHomePage} />
+          {isAdmin && <Menubutton text={"Szerkesztő"} onClick={enterEditor} />}
+          <Menubutton text={"Kijelentkezés"} onClick={backToLogin} />
+        </div>
+      </section>
+    </main>
   );
 }
 

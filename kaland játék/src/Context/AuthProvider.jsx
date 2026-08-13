@@ -5,7 +5,6 @@ import {
   signOut as fbSignOut,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signInWithPopup,
   AuthErrorCodes,
 } from "firebase/auth";
 
@@ -14,18 +13,17 @@ const AuthContext = createContext(null);
 function AuthProvider({ children }) {
   const [user, loading] = useIdToken(auth);
   const [error, setError] = useState(null);
-  const [isAdmin, setIsAdmin] = useState(false)
-  user?.getIdTokenResult()
-  .then((idTokenResult) => {
-     if (!!idTokenResult.claims.admin) {
-       setIsAdmin(true);
-     } else {
-     }
-  })
-  .catch((error) => {
-    console.log(error);
-  });
-
+  const [isAdmin, setIsAdmin] = useState(false);
+  user
+    ?.getIdTokenResult()
+    .then((idTokenResult) => {
+      if (idTokenResult.claims.admin) {
+        setIsAdmin(true);
+      }
+    })
+    .catch((error) => {
+      console.log(error);
+    });
 
   const signInWithCreds = useCallback((email, password) => {
     setError(null);
@@ -51,7 +49,7 @@ function AuthProvider({ children }) {
         } else {
           setError("Authentication error");
         }
-      }
+      },
     );
   }, []);
 

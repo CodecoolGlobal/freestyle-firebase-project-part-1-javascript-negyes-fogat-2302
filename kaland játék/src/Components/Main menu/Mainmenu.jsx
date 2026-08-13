@@ -94,15 +94,9 @@ function Mainmenu() {
     navigate("/editor");
   }
 
-<<<<<<< HEAD
-  function backToLogin() {
-    signOut();
-    //navigate("/login");
-=======
   async function backToLogin() {
     await signOut();
-    navigate("/login");
->>>>>>> c4e1cde05cc3db8029a397d49464dabc77b3e985
+    //navigate("/login");
   }
 
   return (

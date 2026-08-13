@@ -15,8 +15,35 @@ function Game() {
     navigate("/");
   }
 
+  function restartGame() {
+    setPlayerState({
+      stats: {
+        ...gameData.player.startingStats,
+      },
+      inventory: [...gameData.player.startInventoryItemIds],
+      completedPuzzleIds: [],
+      defeatedEnemyIds: [],
+      usedChoiceIds: [],
+      currentLocation: gameData.book.startSectionId,
+    });
+  }
+
   if (!gameData || !playerState?.currentLocation) {
     return <p>A játékállapot nem tölthető be.</p>;
+  }
+  if (playerState.stats?.stamina <= 0) {
+    return (
+      <main className="game">
+        <section className="completed-message">
+          <h1>Elestél a labirintusban</h1>
+          <p>Az életerőd elfogyott. A kaland véget ért.</p>
+
+          <button type="button" onClick={restartGame}>
+            Újrakezdés
+          </button>
+        </section>
+      </main>
+    );
   }
 
   const currentSection = gameData.sections.find(

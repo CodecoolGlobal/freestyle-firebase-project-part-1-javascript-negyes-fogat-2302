@@ -7,7 +7,6 @@ import {
 } from "react";
 import { useIdToken } from "react-firebase-hooks/auth";
 import auth from "../firebase/auth";
-import { useEffect } from "react";
 import {
   signOut as fbSignOut,
   createUserWithEmailAndPassword,

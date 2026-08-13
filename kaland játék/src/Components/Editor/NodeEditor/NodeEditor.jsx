@@ -20,9 +20,11 @@ function NodeEditor({ data, onChange, onDelete }) {
     const handleChange = (event) => {
         const { name, value } = event.target;
 
+        const parsedValue = value === '' ? null : (name === 'chapter' ? Number(value) : value);
+
         setFormData((prev) => ({
             ...prev,
-            [name]: name === 'chapter' ? Number(value) : value,
+            [name]: parsedValue,
         }));
     };
 
@@ -45,13 +47,35 @@ function NodeEditor({ data, onChange, onDelete }) {
                     onChange={handleChange}
                 />
             ))}
-            <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px' }}>
+                <label>
+                    Enemy:
+                    <select name="enemyId" value={formData.enemyId ?? ''} onChange={handleChange}>
+                        <option value="">None</option>
+                        {gameData?.enemies?.map((enemy) => (
+                            <option key={enemy.id} value={enemy.id}>{enemy.name}</option>
+                        ))}
+                    </select>
+                </label>
+
+                <label>
+                    Puzzle:
+                    <select name="puzzleId" value={formData.puzzleId ?? ''} onChange={handleChange}>
+                        <option value="">None</option>
+                        {gameData?.puzzles?.map((puzzle) => (
+                            <option key={puzzle.id} value={puzzle.id}>{puzzle.question}</option>
+                        ))}
+                    </select>
+                </label>
+
+                <div style={{ display: 'flex', gap: '8px' }}>
                 <button type="submit">Save Changes</button>
                 {onDelete && nodeData && (
                     <button type="button" onClick={() => onDelete(nodeData.id)}>
                         Delete Node
                     </button>
                 )}
+                </div>
             </div>
         </form>
     );

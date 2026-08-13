@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useContext } from 'react';
 import EditorPanel from './Shared/EditorPanel';
 import { GameContext } from '../../Context/GameContext';
 import OffsetEdge from './Flow Components/OffsetEdge';
+import { useAuth } from '../../Context/AuthProvider';
 
 function Editor() {
   const { gameData, setGameData, GAME_ID, MAIN_URL } = useContext(GameContext);
@@ -13,6 +14,8 @@ function Editor() {
   const edgeTypes = {
     offset: OffsetEdge,
   };
+
+  const {user} = useAuth()
 
   const getUniqueChoiceId = (sourceId, targetId, existingEdges = edges) => {
     const existingIds = existingEdges ? existingEdges.map(edge => edge.id) : []
@@ -285,7 +288,7 @@ function Editor() {
   };
 
   async function handleSaveClick() {
-    const response = await fetch(`${MAIN_URL}data/${GAME_ID}.json`, {
+    const response = await fetch(`${MAIN_URL}data/${GAME_ID}.json?auth=${await user.getIdToken()}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',

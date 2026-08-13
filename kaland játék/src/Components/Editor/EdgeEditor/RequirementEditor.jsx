@@ -20,7 +20,7 @@ function RequirementEditor({ requirement, onChange }) {
         if(type === "hasItem") {
             onChange({
                 type: "hasItem",
-                itemId: ""
+                itemId: null
             });
         }
     }

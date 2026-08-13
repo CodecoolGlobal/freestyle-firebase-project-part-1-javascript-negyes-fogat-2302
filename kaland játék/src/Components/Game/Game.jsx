@@ -12,7 +12,7 @@ function Game() {
   const navigate = useNavigate();
 
   function backButton() {
-    navigate("/mainmenu");
+    navigate("/");
   }
 
   if (!gameData || !playerState?.currentLocation) {

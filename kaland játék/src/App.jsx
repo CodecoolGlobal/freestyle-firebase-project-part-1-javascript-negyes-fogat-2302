@@ -19,16 +19,6 @@ const GAME_ID = "-OzM91S97ekwjMqsBnv-";
 const DATA_URL = `${MAIN_URL}data/${GAME_ID}.json`;
 
 function App() {
-  const [isAdmin, setIsAdmin] = useState(false);
-  auth.currentUser?.getIdTokenResult()
-  .then((idTokenResult) => {
-     if (!!idTokenResult.claims.admin) {
-       setIsAdmin(true)
-     }
-  })
-  .catch((error) => {
-    console.log(error);
-  });
   
   const [playerState, setPlayerState] = useState({});
   
@@ -104,7 +94,7 @@ function App() {
                 </GuestOnly>
               }
             />
-            <Route path="/" element={<Protected><Mainmenu /></Protected>} />
+            <Route path="/" element={<Protected><Mainmenu/></Protected>} />
           </Routes>
         </BrowserRouter>
       </GameContext>

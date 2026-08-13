@@ -1,11 +1,10 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
+import { useState } from "react";
 
 function AdminOnly(props) {
-  const ADMIN_UID = "Ou1UihDQVsgUXKldnsYJcF3tBbj2";
-  const {user} = useAuth();
-
-  if (!user?.uid || user.uid !== ADMIN_UID) {
+  const {isAdmin} = useAuth()
+  if (!isAdmin) {
     return <Navigate to="/" />
   }
 

@@ -1,6 +1,6 @@
 import Menubutton from "./Menubutton";
 import { GameContext } from "../../Context/GameContext";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { MAIN_URL } from "../../App";
 import {
   getDatabase,
@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
 
 function Mainmenu() {
+  const {isAdmin} = useAuth();
   const {
     setPlayerState,
     gameData,
@@ -95,14 +96,14 @@ function Mainmenu() {
 
   function backToLogin() {
     signOut();
-    navigate("/login");
+    //navigate("/login");
   }
 
   return (
     <>
       <Menubutton text={"New adventure"} onClick={startNewGame} />
       <Menubutton text={"Continue adventure"} onClick={continueGame} />
-      <Menubutton text={"Enter editor"} onClick={enterEditor} />
+      {isAdmin && <Menubutton text={"Enter editor"} onClick={enterEditor} />}
       <Menubutton text={"Log out"} onClick={backToLogin} />
     </>
   );

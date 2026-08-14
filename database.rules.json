@@ -1,6 +1,11 @@
 {
   "rules": {
-    ".read": false,
-    ".write": false
+    ".read": true,
+    "data": {
+      ".write": "auth !== null && auth.token.admin === true"
+    },
+    "save":{
+      ".write": "auth !== null"
+    }
   }
 }

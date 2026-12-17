@@ -3,10 +3,11 @@ import { GameContext } from "../../Context/GameContext";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/AuthProvider";
+import { loadGame } from "../../client/saveGame";
 import "./Mainmenu.css";
 
 function Mainmenu() {
-  const { isAdmin, user, signOut } = useAuth();
+  const { isAdmin, signOut } = useAuth();
   const {
     setPlayerState,
     gameData,
@@ -15,8 +16,6 @@ function Mainmenu() {
     MAIN_URL,
   } = useContext(GameContext);
   const navigate = useNavigate();
-
-  const SAVE_URL = `${MAIN_URL}saves.json`;
 
   function startNewGame() {
     if (!gameData) {
@@ -44,37 +43,22 @@ function Mainmenu() {
   async function continueGame() {
     try {
       setLoadingState(true);
-      const response = await fetch(SAVE_URL);
-
-      if (!response.ok) {
-        throw new Error("Failed to load save data.");
-      }
-
-      const saves = await response.json();
-
-      if (!saves) {
-        throw new Error("Nincsen mentett játék.");
-      }
-
-      const matchingSave = Object.values(saves).find(
-        (save) => save.playerId === user.uid,
-      );
-
-      if (!matchingSave) {
+      const saveData = await loadGame(MAIN_URL);
+      if (!saveData) {
         throw new Error("Nem található mentés ehhez a játékoshoz.");
       }
       setPlayerState({
-        ...matchingSave.saveData,
-
-        completedPuzzleIds: matchingSave.saveData.completedPuzzleIds ?? [],
-
-        defeatedEnemyIds: matchingSave.saveData.defeatedEnemyIds ?? [],
-
-        inventory: matchingSave.saveData.inventory ?? [],
+        ...saveData,
+        completedPuzzleIds: saveData.completedPuzzleIds ?? [],
+        defeatedEnemyIds: saveData.defeatedEnemyIds ?? [],
+        usedChoiceIds: saveData.usedChoiceIds ?? [],
+        inventory: saveData.inventory ?? [],
       });
-      (setLoadingState(false), navigate("/game"));
+      navigate("/game");
     } catch (error) {
       setErrorMessage(error.message);
+    } finally {
+      setLoadingState(false);
     }
   }
 

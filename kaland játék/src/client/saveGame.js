@@ -1,16 +1,34 @@
 import auth from "../firebase/auth";
 
-export const saveGame = async (mainUrl, playerState) => {
+async function getSaveTarget(mainUrl) {
   const user = auth.currentUser;
 
   if (!user) {
-    throw new Error("You must be logged in to save the game.");
+    throw new Error("You must be logged in to access saved games.");
   }
 
-  const url = `${mainUrl}saves/${user.uid}.json?auth=${user.accessToken}`;
+  const token = await user.getIdToken();
+  return {
+    uid: user.uid,
+    url: `${mainUrl}saves/${user.uid}.json?auth=${token}`,
+  };
+}
+
+export async function loadGame(mainUrl) {
+  const { url } = await getSaveTarget(mainUrl);
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Failed to load save data.");
+  }
+  const save = await response.json();
+  return save?.saveData;
+}
+
+export const saveGame = async (mainUrl, playerState) => {
+  const { uid, url } = await getSaveTarget(mainUrl);
 
   const saveData = {
-    playerId: user.uid,
+    playerId: uid,
     saveData: playerState,
   };
 
